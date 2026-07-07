@@ -406,10 +406,18 @@ app.post('/api/webhook-kiwify', async (req, res) => {
             return res.json({ status: 'success', message: 'Usuário cadastrado com sucesso.' });
         } 
         
-        if (orderStatus === 'refunded' || orderStatus === 'chargedback') {
-            // Remove user access if refunded or charged back
+        const deleteStatuses = [
+            'refunded', 'chargedback', 'canceled', 'subscription_canceled', 
+            'overdue', 'unpaid', 'late', 'past_due', 'refused'
+        ];
+        
+        if (deleteStatuses.includes(orderStatus) || 
+            (payload.status && deleteStatuses.includes(payload.status)) || 
+            (payload.subscription_status && deleteStatuses.includes(payload.subscription_status))) {
+            
+            // Remove user access if refunded, canceled or unpaid
             await deleteUserByEmail(email);
-            console.log(`[KIWIFY WEBHOOK] Acesso do usuário ${email} removido devido a reembolso/chargeback.`);
+            console.log(`[KIWIFY WEBHOOK] Acesso do usuário ${email} removido devido a cancelamento/atraso: ${orderStatus || payload.subscription_status}`);
             return res.json({ status: 'success', message: 'Acesso do usuário removido.' });
         }
 
