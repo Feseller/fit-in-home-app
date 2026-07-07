@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0a0e0c">
+    <title>Fit em Casa App - Receitas Inteligentes</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Main Mobile Layout Shell -->
+    <div class="app-shell">
+        
+        <!-- Ambient Glowing Lights (Calm-style) -->
+        <div class="ambient-glow glow-1"></div>
+        <div class="ambient-glow glow-2"></div>
+        <div class="ambient-glow glow-3"></div>
+
+        <!-- Login Screen Overlay -->
+        <div class="login-screen-overlay" id="screen-login">
+            <div class="login-container glass-premium">
+                <div class="login-logo">
+                    <i class="fa-solid fa-leaf login-logo-icon"></i>
+                    <h2>Fit em Casa</h2>
+                </div>
+                
+                <p class="login-tagline">Respire fundo. Vamos cozinhar algo saudável juntos hoje.</p>
+                
+                <form id="login-form">
+                    <div class="form-group-login">
+                        <label for="login-email">E-mail</label>
+                        <input type="email" id="login-email" required placeholder="casal@fitemcasa.com" value="casal@fitemcasa.com">
+                    </div>
+                    <div class="form-group-login">
+                        <label for="login-password">Senha</label>
+                        <input type="password" id="login-password" required placeholder="••••••••" value="fitemcasa">
+                    </div>
+                    <div class="login-error-message d-none" id="login-error">
+                        <i class="fa-solid fa-circle-exclamation"></i> E-mail ou senha incorretos.
+                    </div>
+                    <button type="submit" class="btn btn-login-submit" id="btn-login-submit">
+                        Entrar no App
+                    </button>
+                </form>
+                <div class="login-footer">
+                    <span>Acesso individual por assinatura</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- App Top Header -->
+        <header class="app-header">
+            <div class="logo">
+                <i class="fa-solid fa-fire-flame-curved logo-icon"></i>
+                <span>Fit em Casa</span>
+            </div>
+            <div class="api-status-badge" id="api-status">
+                <span class="status-dot"></span> <span id="status-text">Conectando...</span>
+            </div>
+        </header>
+
+        <!-- Main Screen Containers -->
+        <main class="app-body">
+            
+            <!-- Screen 1: Generator (Home) -->
+            <section class="app-screen active" id="screen-home">
+                <div class="screen-header">
+                    <h2>O que tem na geladeira?</h2>
+                    <p>Selecione pelo menos 3 ingredientes para a IA cozinhar.</p>
+                </div>
+
+                <!-- Limit Card -->
+                <div class="limit-status-card" id="limit-card">
+                    <div class="limit-info">
+                        <span class="limit-title">Gerações Restantes Hoje</span>
+                        <strong class="limit-val" id="limit-val">5 / 5</strong>
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div class="progress-bar-fill" id="limit-progress" style="width: 100%"></div>
+                    </div>
+                </div>
+
+                <!-- Ingredients Grid -->
+                <div class="ingredients-selector-box">
+                    <!-- Custom Ingredient Input Form -->
+                    <div class="custom-ingredient-box">
+                        <input type="text" id="custom-ingredient-input" placeholder="Tem algo a mais? ex: Brócolis, Banana...">
+                        <button type="button" id="btn-add-custom-ingredient" class="btn-add-custom"><i class="fa-solid fa-plus"></i></button>
+                    </div>
+                    <div class="ingredients-grid">
+                        <div class="ingredient-card" data-name="peito de frango">
+                            <div class="card-emoji"><i class="fa-solid fa-drumstick-bite"></i></div>
+                            <span>Frango</span>
+                        </div>
+                        <div class="ingredient-card" data-name="ovo">
+                            <div class="card-emoji"><i class="fa-solid fa-egg"></i></div>
+                            <span>Ovo</span>
+                        </div>
+                        <div class="ingredient-card" data-name="queijo magro">
+                            <div class="card-emoji"><i class="fa-solid fa-cheese"></i></div>
+                            <span>Queijo</span>
+                        </div>
+                        <div class="ingredient-card" data-name="tomate">
+                            <div class="card-emoji"><i class="fa-solid fa-seedling"></i></div>
+                            <span>Tomate</span>
+                        </div>
+                        <div class="ingredient-card" data-name="espinafre">
+                            <div class="card-emoji"><i class="fa-solid fa-leaf"></i></div>
+                            <span>Espinafre</span>
+                        </div>
+                        <div class="ingredient-card" data-name="abobrinha">
+                            <div class="card-emoji"><i class="fa-solid fa-seedling"></i></div>
+                            <span>Abobrinha</span>
+                        </div>
+                        <div class="ingredient-card" data-name="aveia">
+                            <div class="card-emoji"><i class="fa-solid fa-wheat-awn"></i></div>
+                            <span>Aveia</span>
+                        </div>
+                        <div class="ingredient-card" data-name="carne moída">
+                            <div class="card-emoji"><i class="fa-solid fa-bowl-food"></i></div>
+                            <span>Carne</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Custom Input Area -->
+                <div class="custom-input-box">
+                    <label for="custom-notes">Restrição ou preferência (opcional):</label>
+                    <input type="text" id="custom-notes" placeholder="Ex: sem cebola, low carb, prato doce...">
+                </div>
+
+                <!-- Action Button -->
+                <button class="btn btn-primary btn-app-action" id="btn-generate" disabled>
+                    <i class="fa-solid fa-bolt"></i> Criar Receita Inteligente
+                </button>
+            </section>
+
+            <!-- Screen 2: Recipe Display (Shown dynamically) -->
+            <section class="app-screen d-none" id="screen-recipe-details">
+                <div class="back-nav" id="btn-back-to-home">
+                    <i class="fa-solid fa-arrow-left"></i> Voltar para a Geladeira
+                </div>
+
+                <div class="recipe-full-card glass-premium">
+                    <span class="recipe-badge-tag"><i class="fa-solid fa-wand-magic-sparkles"></i> Gerado com Gemini 2.5 Flash</span>
+                    <h2 id="r-title">Crepioca Proteica</h2>
+                    
+                    <div class="recipe-stats-row">
+                        <span><i class="fa-solid fa-clock"></i> <span id="r-time">8</span> min</span>
+                        <span><i class="fa-solid fa-fire"></i> <span id="r-kcal">320</span> Kcal</span>
+                    </div>
+
+                    <!-- Highlighted Calorie Banner -->
+                    <div class="recipe-calories-banner">
+                        <i class="fa-solid fa-fire"></i>
+                        <span>Conteúdo energético estimado: <strong id="r-kcal-highlight">320</strong> Kcal por porção.</span>
+                    </div>
+
+                    <!-- Macros Display -->
+                    <div class="macros-grid">
+                        <div class="macro-item">
+                            <span class="macro-val" id="macro-prot">24g</span>
+                            <span class="macro-lbl">Proteína</span>
+                        </div>
+                        <div class="macro-item">
+                            <span class="macro-val" id="macro-carb">12g</span>
+                            <span class="macro-lbl">Carbo</span>
+                        </div>
+                        <div class="macro-item">
+                            <span class="macro-val" id="macro-fat">8g</span>
+                            <span class="macro-lbl">Gordura</span>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Cook Timer -->
+                    <div class="timer-widget">
+                        <div class="timer-circle">
+                            <span class="timer-time" id="timer-display">08:00</span>
+                            <span class="timer-label">Cronômetro Cozinha</span>
+                        </div>
+                        <div class="timer-controls">
+                            <button class="btn-timer-ctrl" id="btn-timer-toggle"><i class="fa-solid fa-play"></i> Iniciar</button>
+                            <button class="btn-timer-ctrl btn-timer-reset" id="btn-timer-reset"><i class="fa-solid fa-rotate-left"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- Ingredients List -->
+                    <div class="recipe-section">
+                        <h3>Ingredientes:</h3>
+                        <ul class="recipe-ingredients-list" id="r-ingredients">
+                            <!-- Filled dynamically -->
+                        </ul>
+                    </div>
+
+                    <!-- Steps List -->
+                    <div class="recipe-section">
+                        <h3>Modo de Preparo:</h3>
+                        <ol class="recipe-steps-list" id="r-steps">
+                            <!-- Filled dynamically -->
+                        </ol>
+                    </div>
+
+                    <!-- Action buttons -->
+                    <div class="recipe-card-actions">
+                        <button class="btn btn-secondary w-100" id="btn-save-recipe">
+                            <i class="fa-solid fa-bookmark"></i> Salvar esta Receita
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Screen 3: Saved Recipes (Favorites) -->
+            <section class="app-screen d-none" id="screen-saved">
+                <div class="screen-header">
+                    <h2>Suas Receitas</h2>
+                    <p>Suas combinações favoritas salvas offline no seu celular.</p>
+                </div>
+
+                <div class="saved-recipes-list" id="saved-recipes-list">
+                    <!-- Dynamic saved list -->
+                    <div class="empty-state-box" id="saved-empty-state">
+                        <i class="fa-solid fa-bookmark display-icon"></i>
+                        <h4>Nenhuma receita salva</h4>
+                        <p>As receitas que você salvar aparecerão listadas aqui para acessar a qualquer hora.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Screen 4: Profile & Info -->
+            <section class="app-screen d-none" id="screen-profile">
+                <div class="screen-header">
+                    <h2>Sua Assinatura</h2>
+                    <p>Gerenciamento da conta do casal.</p>
+                </div>
+
+                <div class="profile-card glass-premium">
+                    <input type="file" id="profile-pic-input" accept="image/*" style="display: none;">
+                    <div class="user-avatar-box" id="btn-avatar-upload">
+                        <div id="avatar-display-content">
+                            <i class="fa-solid fa-user-friends"></i>
+                        </div>
+                        <div class="avatar-edit-badge">
+                            <i class="fa-solid fa-camera"></i>
+                        </div>
+                    </div>
+                    <h3>Perfil do Casal</h3>
+                    <p class="user-email">contato@casal.com</p>
+                    <span class="user-status-tag">PLANO ANUAL ATIVO</span>
+                </div>
+
+                <!-- Custom Profile Form -->
+                <div class="profile-settings-box">
+                    <div class="form-group-app">
+                        <label for="select-goal"><i class="fa-solid fa-bullseye"></i> Objetivo do Casal</label>
+                        <select id="select-goal" class="app-select">
+                            <option value="emagrecimento">📉 Emagrecimento / Déficit Calórico</option>
+                            <option value="hipertrofia">💪 Ganho de Massa / Hipertrofia</option>
+                            <option value="saude">⚖️ Saudável / Manutenção</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group-app">
+                        <label for="select-diet"><i class="fa-solid fa-seedling"></i> Estilo de Dieta</label>
+                        <select id="select-diet" class="app-select">
+                            <option value="nenhuma">🥩 Sem Restrições (Onívora)</option>
+                            <option value="vegetariano">🥚 Vegetariana</option>
+                            <option value="vegano">🌿 Vegana</option>
+                            <option value="sem-gluten">🌾 Sem Glúten</option>
+                            <option value="sem-lactose">🥛 Sem Lactose</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group-app">
+                        <label for="select-level"><i class="fa-solid fa-kitchen-set"></i> Habilidade na Cozinha</label>
+                        <select id="select-level" class="app-select">
+                            <option value="iniciante">🍳 Iniciante (Pratos simples)</option>
+                            <option value="intermediario">🥘 Intermediário</option>
+                            <option value="avancado">🧑‍🍳 Avançado (Gourmet)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="app-settings-list" style="margin-top: 20px;">
+                    <div class="settings-item">
+                        <div class="item-left">
+                            <i class="fa-solid fa-wallet"></i>
+                            <span>Economia Estimada</span>
+                        </div>
+                        <strong class="text-success">~R$ 480,00</strong>
+                    </div>
+                    <div class="settings-item">
+                        <div class="item-left">
+                            <i class="fa-solid fa-shield-halved"></i>
+                            <span>Privacidade Local-First</span>
+                        </div>
+                        <span class="text-muted">Ativa</span>
+                    </div>
+                </div>
+                
+                <button class="btn btn-outline" id="btn-logout" style="margin-top: 25px; border: 1px solid rgba(239, 68, 68, 0.3); color: #ef4444; background: rgba(239, 68, 68, 0.05); width: 100%;">
+                    <i class="fa-solid fa-right-from-bracket"></i> Sair da Conta
+                </button>
+            </section>
+        </main>
+
+        <!-- Bottom Navigation Bar -->
+        <nav class="app-navbar">
+            <button class="nav-btn active" id="nav-btn-home">
+                <i class="fa-solid fa-utensils"></i>
+                <span>Girar</span>
+            </button>
+            <button class="nav-btn" id="nav-btn-saved">
+                <i class="fa-solid fa-bookmark"></i>
+                <span>Salvas</span>
+            </button>
+            <button class="nav-btn" id="nav-btn-profile">
+                <i class="fa-solid fa-user"></i>
+                <span>Perfil</span>
+            </button>
+        </nav>
+    </div>
+
+    <!-- Fullscreen Loading Spinner Overlay -->
+    <div class="app-loader d-none" id="app-loader">
+        <div class="loader-content">
+            <div class="loader-spinner"></div>
+            <h3>Chef JARVIS está cozinhando...</h3>
+            <p>O Gemini 2.5 Flash está estruturando os ingredientes e calculando os macros exatos da receita.</p>
+        </div>
+    </div>
+
+    <!-- App scripts -->
+    <script src="app.js"></script>
+</body>
+</html>
