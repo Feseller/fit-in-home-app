@@ -130,7 +130,7 @@ async function sendAccessEmail(email, password, name) {
                     'Content-Type': 'application/json'
                 },
                 body: JSON.stringify({
-                    from: 'Fit em Casa <boasvindas@fitemcasa.com>',
+                    from: 'Fit em Casa <boasvindas@fitemcasa.shop>',
                     to: email,
                     subject: '🍳 Seu acesso ao Fit em Casa foi liberado!',
                     html: `
@@ -142,7 +142,7 @@ async function sendAccessEmail(email, password, name) {
                             <li><strong>Senha Temporária:</strong> ${password}</li>
                         </ul>
                         <p>Você pode acessar o aplicativo de qualquer dispositivo clicando no link abaixo:</p>
-                        <p><a href="https://app.fitemcasa.com.br" style="padding: 10px 20px; background: #10b981; color: white; text-decoration: none; border-radius: 6px; display: inline-block;">Acessar o Fit em Casa</a></p>
+                        <p><a href="https://fit-em-casa-app.onrender.com/" style="padding: 10px 20px; background: #10b981; color: white; text-decoration: none; border-radius: 6px; display: inline-block;">Acessar o Fit em Casa</a></p>
                         <p><em>Recomendamos que você altere sua senha após o primeiro login.</em></p>
                     `
                 })
