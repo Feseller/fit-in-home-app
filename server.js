@@ -42,7 +42,11 @@ function saveLocalUsers(users) {
 
 // Connect to MongoDB if MONGODB_URI is provided
 if (mongoUri) {
-    MongoClient.connect(mongoUri)
+    MongoClient.connect(mongoUri, {
+        serverSelectionTimeoutMS: 5000,
+        connectTimeoutMS: 5000,
+        socketTimeoutMS: 5000
+    })
         .then(client => {
             dbClient = client;
             const db = client.db();
@@ -53,7 +57,7 @@ if (mongoUri) {
                 .catch(err => console.error("Erro ao criar índice no MongoDB:", err));
         })
         .catch(err => {
-            console.error("⚠️ Falha ao conectar ao MongoDB. Usando banco de dados local fallback (users.json).", err);
+            console.error("⚠️ Falha inicial ao conectar ao MongoDB. Usando banco de dados local fallback (users.json).", err);
         });
 } else {
     console.log("💡 MONGODB_URI não fornecida. Usando banco de dados local fallback (users.json).");
@@ -70,11 +74,15 @@ async function findUserByEmail(email) {
     }
 
     if (usersCollection) {
-        return await usersCollection.findOne({ email: searchEmail });
-    } else {
-        const users = loadLocalUsers();
-        return users.find(u => u.email === searchEmail) || null;
+        try {
+            return await usersCollection.findOne({ email: searchEmail });
+        } catch (dbErr) {
+            console.error("⚠️ Erro ao buscar no MongoDB. Usando busca local fallback...", dbErr);
+        }
     }
+    
+    const users = loadLocalUsers();
+    return users.find(u => u.email === searchEmail) || null;
 }
 
 // Helper to create/upsert a user
@@ -89,33 +97,47 @@ async function saveUser(email, password, plan = 'annual') {
     };
 
     if (usersCollection) {
-        await usersCollection.updateOne(
-            { email: newEmail },
-            { $set: newUser },
-            { upsert: true }
-        );
-    } else {
-        const users = loadLocalUsers();
-        const existingIdx = users.findIndex(u => u.email === newEmail);
-        if (existingIdx !== -1) {
-            users[existingIdx] = newUser;
-        } else {
-            users.push(newUser);
+        try {
+            await usersCollection.updateOne(
+                { email: newEmail },
+                { $set: newUser },
+                { upsert: true }
+            );
+            console.log(`[DB] Usuário ${newEmail} salvo com sucesso no MongoDB.`);
+            return;
+        } catch (dbErr) {
+            console.error("⚠️ Erro ao salvar no MongoDB. Salvando localmente como fallback...", dbErr);
         }
-        saveLocalUsers(users);
     }
+    
+    const users = loadLocalUsers();
+    const existingIdx = users.findIndex(u => u.email === newEmail);
+    if (existingIdx !== -1) {
+        users[existingIdx] = newUser;
+    } else {
+        users.push(newUser);
+    }
+    saveLocalUsers(users);
+    console.log(`[DB] Usuário ${newEmail} salvo localmente no fallback (users.json).`);
 }
 
 // Helper to delete/disable a user
 async function deleteUserByEmail(email) {
     const searchEmail = email.toLowerCase().trim();
     if (usersCollection) {
-        await usersCollection.deleteOne({ email: searchEmail });
-    } else {
-        const users = loadLocalUsers();
-        const updated = users.filter(u => u.email !== searchEmail);
-        saveLocalUsers(updated);
+        try {
+            await usersCollection.deleteOne({ email: searchEmail });
+            console.log(`[DB] Usuário ${searchEmail} deletado com sucesso do MongoDB.`);
+            return;
+        } catch (dbErr) {
+            console.error("⚠️ Erro ao deletar no MongoDB. Deletando localmente como fallback...", dbErr);
+        }
     }
+    
+    const users = loadLocalUsers();
+    const updated = users.filter(u => u.email !== searchEmail);
+    saveLocalUsers(updated);
+    console.log(`[DB] Usuário ${searchEmail} deletado localmente no fallback.`);
 }
 
 // Email Sender Helper (Resend or SMTP Fallback)
