@@ -144,6 +144,9 @@ async function deleteUserByEmail(email) {
 async function sendAccessEmail(email, password, name) {
     const resendApiKey = process.env.RESEND_API_KEY;
     if (resendApiKey) {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 5000);
+        
         try {
             const response = await fetch('https://api.resend.com/emails', {
                 method: 'POST',
@@ -167,12 +170,19 @@ async function sendAccessEmail(email, password, name) {
                         <p><a href="https://fit-em-casa-app.onrender.com/" style="padding: 10px 20px; background: #10b981; color: white; text-decoration: none; border-radius: 6px; display: inline-block;">Acessar o Fit em Casa</a></p>
                         <p><em>Recomendamos que você altere sua senha após o primeiro login.</em></p>
                     `
-                })
+                }),
+                signal: controller.signal
             });
             const data = await response.json();
             console.log('[RESEND EMAIL] Resposta do envio:', data);
         } catch (err) {
-            console.error('[RESEND EMAIL] Erro ao enviar email de acesso:', err);
+            if (err.name === 'AbortError') {
+                console.error('[RESEND EMAIL] Erro: A requisição ao Resend expirou (timeout de 5s).');
+            } else {
+                console.error('[RESEND EMAIL] Erro ao enviar email de acesso:', err);
+            }
+        } finally {
+            clearTimeout(timeoutId);
         }
     } else {
         console.log(`[EMAIL SEND SIMULATION] Envio de e-mail de acesso para ${email}:
