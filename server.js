@@ -409,7 +409,7 @@ app.post('/api/webhook-kiwify', async (req, res) => {
     console.log('[KIWIFY WEBHOOK] Recebido payload:', JSON.stringify(payload, null, 2));
 
     try {
-        const orderStatus = payload.order_status;
+        const orderStatus = (payload.order_status || payload.status || '').toLowerCase().trim();
         const customer = payload.customer;
         const subscription = payload.subscription;
 
@@ -420,7 +420,9 @@ app.post('/api/webhook-kiwify', async (req, res) => {
         const email = customer.email.toLowerCase().trim();
         const planName = (subscription && subscription.plan && subscription.plan.name) || 'anual';
 
-        if (orderStatus === 'approved') {
+        const approvedStatuses = ['approved', 'paid', 'completed', 'active'];
+
+        if (approvedStatuses.includes(orderStatus)) {
             // Generate a random 8-character password
             const chars = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
             let password = '';
@@ -443,16 +445,15 @@ app.post('/api/webhook-kiwify', async (req, res) => {
             'overdue', 'unpaid', 'late', 'past_due', 'refused'
         ];
         
-        if (deleteStatuses.includes(orderStatus) || 
-            (payload.status && deleteStatuses.includes(payload.status)) || 
-            (payload.subscription_status && deleteStatuses.includes(payload.subscription_status))) {
-            
+        const subStatus = (payload.subscription_status || '').toLowerCase().trim();
+        if (deleteStatuses.includes(orderStatus) || deleteStatuses.includes(subStatus)) {
             // Remove user access if refunded, canceled or unpaid
             await deleteUserByEmail(email);
-            console.log(`[KIWIFY WEBHOOK] Acesso do usuário ${email} removido devido a cancelamento/atraso: ${orderStatus || payload.subscription_status}`);
+            console.log(`[KIWIFY WEBHOOK] Acesso do usuário ${email} removido devido a cancelamento/atraso: ${orderStatus || subStatus}`);
             return res.json({ status: 'success', message: 'Acesso do usuário removido.' });
         }
 
+        console.log(`[KIWIFY WEBHOOK] Status '${orderStatus}' ignorado.`);
         return res.json({ status: 'ignored', message: `Status de pedido '${orderStatus}' ignorado.` });
 
     } catch (err) {
