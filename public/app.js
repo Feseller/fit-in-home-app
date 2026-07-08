@@ -693,10 +693,7 @@ document.addEventListener('DOMContentLoaded', () => {
         green: '#a3e635',
         pink: '#f87171',
         purple: '#c084fc',
-        grey: '#4b5563'
-    };
-
-    function loadWaterState() {
+        g    function loadWaterState() {
         const saved = JSON.parse(localStorage.getItem('fit_em_casa_water'));
         const today = new Date().toDateString();
         if (saved) {
@@ -718,6 +715,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function saveWaterState() {
         localStorage.setItem('fit_em_casa_water', JSON.stringify(waterState));
+
+        // Save current daily percentage to history
+        const now = new Date();
+        const key = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+        const percent = Math.min(100, Math.round((waterState.consumed / waterState.goal) * 100));
+
+        const history = JSON.parse(localStorage.getItem('fit_em_casa_water_history')) || {};
+        history[key] = percent;
+        localStorage.setItem('fit_em_casa_water_history', JSON.stringify(history));
     }
 
     function renderAvatar() {
@@ -743,40 +749,70 @@ document.addEventListener('DOMContentLoaded', () => {
               
               <!-- WEAK AVATAR (Grayscale/Unhealthy) -->
               <g opacity="0.35" style="filter: saturate(30%) brightness(80%);">
-                <path d="M35 25 C35 15, 65 15, 65 25 C65 20, 35 20, 35 25 Z" fill="#4a5568" />
-                <circle cx="50" cy="32" r="14" fill="#e2e8f0" />
-                <rect x="47" y="44" width="6" height="8" fill="#e2e8f0" />
-                <path d="M30 52 L70 52 L75 80 L65 80 L65 110 L35 110 L35 80 L25 80 Z" fill="#64748b" />
-                <path d="M25 55 L15 90 L22 92 L30 60 Z" fill="#e2e8f0" />
-                <path d="M75 55 L85 90 L78 92 L70 60 Z" fill="#e2e8f0" />
-                <rect x="35" y="110" width="30" height="30" fill="#475569" />
-                <rect x="38" y="140" width="8" height="50" fill="#e2e8f0" />
-                <rect x="35" y="190" width="12" height="8" rx="2" fill="#334155" />
-                <rect x="54" y="140" width="8" height="50" fill="#e2e8f0" />
-                <rect x="53" y="190" width="12" height="8" rx="2" fill="#334155" />
+                <!-- Hair -->
+                <path d="M 33 22 C 30 14, 70 14, 67 22 C 70 26, 68 30, 65 30 C 60 25, 40 25, 35 30 C 32 30, 30 26, 33 22 Z" fill="#475569" />
+                <!-- Head -->
+                <ellipse cx="50" cy="30" rx="14" ry="16" fill="#e2e8f0" />
+                <!-- Neck -->
+                <rect x="46" y="44" width="8" height="10" rx="2" fill="#e2e8f0" />
+                <!-- Torso (Shirt) -->
+                <path d="M 36 54 L 64 54 C 68 62, 65 80, 63 110 L 37 110 C 35 80, 32 62, 36 54 Z" fill="#64748b" />
+                <path d="M 36 54 C 38 48, 42 46, 44 54 Z" fill="#64748b" />
+                <path d="M 64 54 C 62 48, 58 46, 56 54 Z" fill="#64748b" />
+                <!-- Left Arm -->
+                <path d="M 32 54 C 20 62, 14 74, 18 96 C 21 98, 26 95, 25 88 C 23 80, 26 70, 33 64 Z" fill="#e2e8f0" />
+                <!-- Right Arm -->
+                <path d="M 68 54 C 80 62, 86 74, 82 96 C 79 98, 74 95, 75 88 C 77 80, 74 70, 67 64 Z" fill="#e2e8f0" />
+                <!-- Shorts -->
+                <path d="M 35 110 L 65 110 L 67 138 C 67 142, 52 142, 51 138 L 50 120 L 49 138 C 48 142, 33 142, 33 138 Z" fill="#475569" />
+                <!-- Left Leg -->
+                <path d="M 37 138 C 36 155, 34 172, 38 190 L 46 190 C 47 172, 45 155, 45 138 Z" fill="#e2e8f0" />
+                <!-- Right Leg -->
+                <path d="M 55 138 C 55 155, 53 172, 54 190 L 62 190 C 64 172, 62 155, 63 138 Z" fill="#e2e8f0" />
+                <!-- Shoes -->
+                <path d="M 34 190 L 47 190 C 48 194, 33 198, 33 194 Z" fill="#334155" />
+                <rect x="33" y="196" width="15" height="4" rx="1" fill="#cbd5e1" />
+                <path d="M 53 190 L 66 190 C 67 194, 52 198, 52 194 Z" fill="#334155" />
+                <rect x="52" y="196" width="15" height="4" rx="1" fill="#cbd5e1" />
                 <!-- Weak face -->
-                <path d="M47 34 Q50 31 53 34" stroke="#475569" stroke-width="1.5" fill="none" />
-                <circle cx="45" cy="29" r="1.2" fill="#475569" />
-                <circle cx="55" cy="29" r="1.2" fill="#475569" />
+                <path d="M 46 34 Q 50 31 54 34" stroke="#475569" stroke-width="1.8" fill="none" stroke-linecap="round" />
+                <circle cx="44" cy="28" r="1.2" fill="#475569" />
+                <circle cx="56" cy="28" r="1.2" fill="#475569" />
               </g>
 
               <!-- HEALTHY AVATAR (Full Color - Clipped by Hydration level) -->
               <g clip-path="url(#water-clip-male)">
-                <path d="M35 25 C35 15, 65 15, 65 25 C65 20, 35 20, 35 25 Z" fill="#1a202c" />
-                <circle cx="50" cy="32" r="14" fill="${skinHex}" />
-                <rect x="47" y="44" width="6" height="8" fill="${skinHex}" />
-                <path d="M30 52 L70 52 L75 80 L65 80 L65 110 L35 110 L35 80 L25 80 Z" fill="${clothesHex}" />
-                <path d="M25 55 L15 90 L22 92 L30 60 Z" fill="${skinHex}" />
-                <path d="M75 55 L85 90 L78 92 L70 60 Z" fill="${skinHex}" />
-                <rect x="35" y="110" width="30" height="30" fill="#1e293b" />
-                <rect x="38" y="140" width="8" height="50" fill="${skinHex}" />
-                <rect x="35" y="190" width="12" height="8" rx="2" fill="${clothesHex}" />
-                <rect x="54" y="140" width="8" height="50" fill="${skinHex}" />
-                <rect x="53" y="190" width="12" height="8" rx="2" fill="${clothesHex}" />
+                <!-- Hair -->
+                <path d="M 33 22 C 30 14, 70 14, 67 22 C 70 26, 68 30, 65 30 C 60 25, 40 25, 35 30 C 32 30, 30 26, 33 22 Z" fill="#1e293b" />
+                <!-- Head -->
+                <ellipse cx="50" cy="30" rx="14" ry="16" fill="${skinHex}" />
+                <!-- Neck -->
+                <rect x="46" y="44" width="8" height="10" rx="2" fill="${skinHex}" />
+                <!-- Torso (Shirt) -->
+                <path d="M 36 54 L 64 54 C 68 62, 65 80, 63 110 L 37 110 C 35 80, 32 62, 36 54 Z" fill="${clothesHex}" />
+                <path d="M 36 54 C 38 48, 42 46, 44 54 Z" fill="${clothesHex}" />
+                <path d="M 64 54 C 62 48, 58 46, 56 54 Z" fill="${clothesHex}" />
+                <!-- Left Arm -->
+                <path d="M 32 54 C 20 62, 14 74, 18 96 C 21 98, 26 95, 25 88 C 23 80, 26 70, 33 64 Z" fill="${skinHex}" />
+                <!-- Right Arm -->
+                <path d="M 68 54 C 80 62, 86 74, 82 96 C 79 98, 74 95, 75 88 C 77 80, 74 70, 67 64 Z" fill="${skinHex}" />
+                <!-- Shorts -->
+                <path d="M 35 110 L 65 110 L 67 138 C 67 142, 52 142, 51 138 L 50 120 L 49 138 C 48 142, 33 142, 33 138 Z" fill="#1e293b" />
+                <!-- Left Leg -->
+                <path d="M 37 138 C 36 155, 34 172, 38 190 L 46 190 C 47 172, 45 155, 45 138 Z" fill="${skinHex}" />
+                <!-- Right Leg -->
+                <path d="M 55 138 C 55 155, 53 172, 54 190 L 62 190 C 64 172, 62 155, 63 138 Z" fill="${skinHex}" />
+                <!-- Shoes -->
+                <path d="M 34 190 L 47 190 C 48 194, 33 198, 33 194 Z" fill="${clothesHex}" />
+                <rect x="33" y="196" width="15" height="4" rx="1" fill="#ffffff" />
+                <path d="M 53 190 L 66 190 C 67 194, 52 198, 52 194 Z" fill="${clothesHex}" />
+                <rect x="52" y="196" width="15" height="4" rx="1" fill="#ffffff" />
                 <!-- Happy face -->
-                <path d="M46 31 Q50 35 54 31" stroke="#1a202c" stroke-width="1.5" fill="none" />
-                <circle cx="45" cy="28" r="1.2" fill="#1a202c" />
-                <circle cx="55" cy="28" r="1.2" fill="#1a202c" />
+                <path d="M 45 32 Q 50 36 55 32" stroke="#1a202c" stroke-width="1.8" fill="none" stroke-linecap="round" />
+                <circle cx="44" cy="28" r="1.2" fill="#1a202c" />
+                <circle cx="56" cy="28" r="1.2" fill="#1a202c" />
+                <circle cx="40" cy="31" r="2" fill="#ff8a80" opacity="0.6" />
+                <circle cx="60" cy="31" r="2" fill="#ff8a80" opacity="0.6" />
               </g>
             </svg>`;
         } else {
@@ -790,45 +826,151 @@ document.addEventListener('DOMContentLoaded', () => {
               
               <!-- WEAK AVATAR (Grayscale/Unhealthy) -->
               <g opacity="0.35" style="filter: saturate(30%) brightness(80%);">
-                <path d="M35 25 C35 15, 65 15, 65 25 C65 20, 35 20, 35 25 Z" fill="#4a5568" />
-                <path d="M60 25 C68 25, 75 35, 72 45 C70 40, 62 30, 60 25 Z" fill="#4a5568" />
-                <circle cx="50" cy="32" r="14" fill="#e2e8f0" />
-                <rect x="47" y="44" width="6" height="8" fill="#e2e8f0" />
-                <path d="M32 52 L68 52 L66 80 L62 80 L60 98 L40 98 L38 80 L34 80 Z" fill="#64748b" />
-                <rect x="42" y="98" width="16" height="12" fill="#e2e8f0" />
-                <path d="M27 55 L18 90 L24 92 L32 60 Z" fill="#e2e8f0" />
-                <path d="M73 55 L82 90 L76 92 L68 60 Z" fill="#e2e8f0" />
-                <path d="M38 110 L62 110 L64 190 L53 190 L53 145 L47 145 L47 190 L36 190 Z" fill="#475569" />
-                <rect x="35" y="190" width="12" height="8" rx="2" fill="#334155" />
-                <rect x="53" y="190" width="12" height="8" rx="2" fill="#334155" />
+                <!-- Hair -->
+                <path d="M 35 23 C 32 15, 68 15, 65 23 C 68 25, 66 28, 62 28 C 57 24, 43 24, 38 28 C 34 28, 32 25, 35 23 Z" fill="#475569" />
+                <path d="M 62 23 C 74 23, 82 35, 78 50 C 74 44, 66 32, 62 23 Z" fill="#475569" />
+                <!-- Head -->
+                <ellipse cx="50" cy="30" rx="13" ry="15" fill="#e2e8f0" />
+                <!-- Neck -->
+                <rect x="47" y="43" width="6" height="10" rx="1" fill="#e2e8f0" />
+                <!-- Torso (Top) -->
+                <path d="M 37 54 L 63 54 C 66 65, 64 82, 61 82 L 39 82 C 36 82, 34 65, 37 54 Z" fill="#64748b" />
+                <path d="M 37 54 C 39 48, 41 46, 43 54 Z" fill="#64748b" />
+                <path d="M 63 54 C 61 48, 59 46, 57 54 Z" fill="#64748b" />
+                <!-- Waist -->
+                <path d="M 40 82 L 60 82 C 59 90, 57 98, 55 98 L 45 98 C 43 98, 41 90, 40 82 Z" fill="#e2e8f0" />
+                <!-- Left Arm -->
+                <path d="M 35 54 C 25 60, 20 70, 24 92 C 27 94, 31 92, 30 86 C 28 78, 31 70, 36 62 Z" fill="#e2e8f0" />
+                <!-- Right Arm -->
+                <path d="M 65 54 C 75 60, 80 70, 76 92 C 73 94, 69 92, 70 86 C 72 78, 69 70, 64 62 Z" fill="#e2e8f0" />
+                <!-- Leggings -->
+                <path d="M 43 98 L 57 98 C 61 106, 62 135, 62 190 L 53 190 C 53 150, 52 140, 50 140 C 48 140, 47 150, 47 190 L 38 190 C 38 135, 39 106, 43 98 Z" fill="#475569" />
+                <!-- Shoes -->
+                <path d="M 36 190 L 48 190 C 49 194, 35 198, 35 194 Z" fill="#334155" />
+                <rect x="35" y="196" width="14" height="4" rx="1" fill="#cbd5e1" />
+                <path d="M 52 190 L 64 190 C 65 194, 51 198, 51 194 Z" fill="#334155" />
+                <rect x="51" y="196" width="14" height="4" rx="1" fill="#cbd5e1" />
                 <!-- Weak face -->
-                <path d="M47 34 Q50 31 53 34" stroke="#475569" stroke-width="1.5" fill="none" />
-                <circle cx="45" cy="29" r="1.2" fill="#475569" />
-                <circle cx="55" cy="29" r="1.2" fill="#475569" />
+                <path d="M 46 34 Q 50 31 54 34" stroke="#475569" stroke-width="1.8" fill="none" stroke-linecap="round" />
+                <circle cx="44" cy="28" r="1.2" fill="#475569" />
+                <circle cx="56" cy="28" r="1.2" fill="#475569" />
               </g>
 
               <!-- HEALTHY AVATAR (Full Color - Clipped by Hydration level) -->
               <g clip-path="url(#water-clip-female)">
-                <path d="M35 25 C35 15, 65 15, 65 25 C65 20, 35 20, 35 25 Z" fill="#1a202c" />
-                <path d="M60 25 C68 25, 75 35, 72 45 C70 40, 62 30, 60 25 Z" fill="#1a202c" />
-                <circle cx="50" cy="32" r="14" fill="${skinHex}" />
-                <rect x="47" y="44" width="6" height="8" fill="${skinHex}" />
-                <path d="M32 52 L68 52 L66 80 L62 80 L60 98 L40 98 L38 80 L34 80 Z" fill="${clothesHex}" />
-                <rect x="42" y="98" width="16" height="12" fill="${skinHex}" />
-                <path d="M27 55 L18 90 L24 92 L32 60 Z" fill="${skinHex}" />
-                <path d="M73 55 L82 90 L76 92 L68 60 Z" fill="${skinHex}" />
-                <path d="M38 110 L62 110 L64 190 L53 190 L53 145 L47 145 L47 190 L36 190 Z" fill="#1e293b" />
-                <rect x="35" y="190" width="12" height="8" rx="2" fill="${clothesHex}" />
-                <rect x="53" y="190" width="12" height="8" rx="2" fill="${clothesHex}" />
+                <!-- Hair -->
+                <path d="M 35 23 C 32 15, 68 15, 65 23 C 68 25, 66 28, 62 28 C 57 24, 43 24, 38 28 C 34 28, 32 25, 35 23 Z" fill="#1a202c" />
+                <path d="M 62 23 C 74 23, 82 35, 78 50 C 74 44, 66 32, 62 23 Z" fill="#1a202c" />
+                <circle cx="62" cy="23" r="3" fill="${clothesHex}" />
+                <!-- Head -->
+                <ellipse cx="50" cy="30" rx="13" ry="15" fill="${skinHex}" />
+                <!-- Neck -->
+                <rect x="47" y="43" width="6" height="10" rx="1" fill="${skinHex}" />
+                <!-- Torso (Top) -->
+                <path d="M 37 54 L 63 54 C 66 65, 64 82, 61 82 L 39 82 C 36 82, 34 65, 37 54 Z" fill="${clothesHex}" />
+                <path d="M 37 54 C 39 48, 41 46, 43 54 Z" fill="${clothesHex}" />
+                <path d="M 63 54 C 61 48, 59 46, 57 54 Z" fill="${clothesHex}" />
+                <!-- Waist -->
+                <path d="M 40 82 L 60 82 C 59 90, 57 98, 55 98 L 45 98 C 43 98, 41 90, 40 82 Z" fill="${skinHex}" />
+                <!-- Left Arm -->
+                <path d="M 35 54 C 25 60, 20 70, 24 92 C 27 94, 31 92, 30 86 C 28 78, 31 70, 36 62 Z" fill="${skinHex}" />
+                <!-- Right Arm -->
+                <path d="M 65 54 C 75 60, 80 70, 76 92 C 73 94, 69 92, 70 86 C 72 78, 69 70, 64 62 Z" fill="${skinHex}" />
+                <!-- Leggings -->
+                <path d="M 43 98 L 57 98 C 61 106, 62 135, 62 190 L 53 190 C 53 150, 52 140, 50 140 C 48 140, 47 150, 47 190 L 38 190 C 38 135, 39 106, 43 98 Z" fill="#1e293b" />
+                <!-- Shoes -->
+                <path d="M 36 190 L 48 190 C 49 194, 35 198, 35 194 Z" fill="${clothesHex}" />
+                <rect x="35" y="196" width="14" height="4" rx="1" fill="#ffffff" />
+                <path d="M 52 190 L 64 190 C 65 194, 51 198, 51 194 Z" fill="${clothesHex}" />
+                <rect x="51" y="196" width="14" height="4" rx="1" fill="#ffffff" />
                 <!-- Happy face -->
-                <path d="M46 31 Q50 35 54 31" stroke="#1a202c" stroke-width="1.5" fill="none" />
-                <circle cx="45" cy="28" r="1.2" fill="#1a202c" />
-                <circle cx="55" cy="28" r="1.2" fill="#1a202c" />
+                <path d="M 45 32 Q 50 36 55 32" stroke="#1a202c" stroke-width="1.8" fill="none" stroke-linecap="round" />
+                <circle cx="44" cy="28" r="1.2" fill="#1a202c" />
+                <circle cx="56" cy="28" r="1.2" fill="#1a202c" />
+                <circle cx="40" cy="31" r="2.2" fill="#ff8a80" opacity="0.65" />
+                <circle cx="60" cy="31" r="2.2" fill="#ff8a80" opacity="0.65" />
               </g>
             </svg>`;
         }
 
         box.innerHTML = svgHtml;
+    }
+
+    function renderWaterCalendar() {
+        const now = new Date();
+        const currentYear = now.getFullYear();
+        const currentMonth = now.getMonth();
+
+        const monthsPt = [
+            'Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho',
+            'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'
+        ];
+
+        const lbl = document.getElementById('calendar-month-year');
+        if (lbl) {
+            lbl.textContent = `${monthsPt[currentMonth]} ${currentYear}`;
+        }
+
+        const grid = document.getElementById('water-calendar-grid');
+        if (!grid) return;
+        grid.innerHTML = '';
+
+        const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+        const firstDayIndex = new Date(currentYear, currentMonth, 1).getDay();
+
+        // Empty cells for weekday offset
+        for (let i = 0; i < firstDayIndex; i++) {
+            const emptyCell = document.createElement('div');
+            emptyCell.style.width = '28px';
+            emptyCell.style.height = '28px';
+            grid.appendChild(emptyCell);
+        }
+
+        const history = JSON.parse(localStorage.getItem('fit_em_casa_water_history')) || {};
+        const todayKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+
+        for (let day = 1; day <= daysInMonth; day++) {
+            const dayStr = String(day).padStart(2, '0');
+            const monthStr = String(currentMonth + 1).padStart(2, '0');
+            const dateKey = `${currentYear}-${monthStr}-${dayStr}`;
+
+            const dayCell = document.createElement('div');
+            dayCell.textContent = day;
+            dayCell.style.width = '28px';
+            dayCell.style.height = '28px';
+            dayCell.style.borderRadius = '50%';
+            dayCell.style.display = 'flex';
+            dayCell.style.alignItems = 'center';
+            dayCell.style.justifyContent = 'center';
+            dayCell.style.fontSize = '0.75em';
+            dayCell.style.fontWeight = 'bold';
+            dayCell.style.transition = 'all 0.2s ease';
+
+            if (dateKey > todayKey) {
+                // Future days
+                dayCell.style.border = '1px dashed rgba(255, 255, 255, 0.2)';
+                dayCell.style.color = 'rgba(255, 255, 255, 0.3)';
+            } else {
+                // Today or past days
+                const pct = history[dateKey] !== undefined ? history[dateKey] : 0;
+                dayCell.setAttribute('title', `${day} de ${monthsPt[currentMonth]}: ${pct}% hidratado`);
+                dayCell.style.cursor = 'pointer';
+
+                if (pct >= 100) {
+                    dayCell.style.background = '#10b981'; // Green
+                    dayCell.style.color = '#ffffff';
+                } else if (pct > 0) {
+                    dayCell.style.background = '#f59e0b'; // Orange
+                    dayCell.style.color = '#ffffff';
+                } else {
+                    dayCell.style.background = 'rgba(239, 68, 68, 0.2)'; // Faded Red
+                    dayCell.style.border = '1px solid #ef4444';
+                    dayCell.style.color = '#ef4444';
+                }
+            }
+
+            grid.appendChild(dayCell);
+        }
     }
 
     function initWaterScreen() {
@@ -851,6 +993,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         renderAvatar();
+        renderWaterCalendar();
 
         // Update active dots and toggle buttons in UI
         const btnMale = document.getElementById('btn-gender-male');
@@ -946,7 +1089,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const height = parseFloat(heightInput.value);
 
                 if (!weight || weight <= 0) {
-                    alert('Por favor, informe um peso válido.');
+                    alert('Por favor, infoame um peso válido.');
                     return;
                 }
 
