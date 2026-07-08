@@ -422,8 +422,8 @@ app.post('/api/webhook-kiwify', async (req, res) => {
 
     try {
         const orderStatus = (payload.order_status || payload.status || '').toLowerCase().trim();
-        const customer = payload.customer;
-        const subscription = payload.subscription;
+        const customer = payload.Customer || payload.customer;
+        const subscription = payload.Subscription || payload.subscription;
 
         console.log('[KIWIFY WEBHOOK] Status resolvido:', orderStatus);
         console.log('[KIWIFY WEBHOOK] Dados do cliente:', customer ? JSON.stringify(customer) : 'Não fornecido');
@@ -451,7 +451,8 @@ app.post('/api/webhook-kiwify', async (req, res) => {
             console.log(`[KIWIFY WEBHOOK] Usuário ${email} criado/atualizado com sucesso com a senha: ${password}`);
 
             // Send welcoming email with credentials
-            await sendAccessEmail(email, password, customer.name || 'Cliente');
+            const clientName = customer.full_name || customer.name || 'Cliente';
+            await sendAccessEmail(email, password, clientName);
 
             return res.json({ status: 'success', message: 'Usuário cadastrado com sucesso.' });
         } 
