@@ -329,6 +329,117 @@
                     <i class="fa-solid fa-right-from-bracket"></i> Sair da Conta
                 </button>
             </section>
+
+            <!-- Screen 2.5: Water Tracker (Hydration) -->
+            <section class="app-screen d-none" id="screen-water">
+                <div class="screen-header">
+                    <h2>Controle de Água</h2>
+                    <p>Mantenha o casal saudável e hidratado todos os dias.</p>
+                </div>
+
+                <div class="water-container glass-premium" style="padding: 20px; border-radius: 20px; text-align: center; margin-bottom: 30px;">
+                    <!-- Avatar Customization and Display -->
+                    <div class="avatar-setup-box" style="margin-bottom: 20px; display: flex; flex-direction: column; align-items: center;">
+                        
+                        <!-- Toggle Male / Female -->
+                        <div class="gender-toggle" style="display: flex; gap: 10px; margin-bottom: 15px; width: 100%;">
+                            <button id="btn-gender-male" class="btn active-toggle" style="flex: 1; padding: 10px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); color: white; cursor: pointer; font-weight: bold; transition: all 0.2s ease;">
+                                <i class="fa-solid fa-mars"></i> Homem
+                            </button>
+                            <button id="btn-gender-female" class="btn" style="flex: 1; padding: 10px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); color: white; cursor: pointer; font-weight: bold; transition: all 0.2s ease;">
+                                <i class="fa-solid fa-venus"></i> Mulher
+                            </button>
+                        </div>
+
+                        <!-- Customize Skins & Clothes Options -->
+                        <div class="customize-options" style="display: flex; flex-direction: column; gap: 10px; width: 100%; margin-bottom: 15px; background: rgba(255,255,255,0.02); padding: 12px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.05);">
+                            <!-- Skin tones selection -->
+                            <div class="option-row" style="display: flex; align-items: center; justify-content: space-between;">
+                                <span style="font-size: 0.85em; color: var(--text-muted);">Tom de Pele:</span>
+                                <div class="color-picker-row" style="display: flex; gap: 8px;">
+                                    <button class="skin-dot active-dot" data-skin="branco" style="width: 20px; height: 20px; border-radius: 50%; background: #fcd3ba; border: 2px solid transparent; cursor: pointer;"></button>
+                                    <button class="skin-dot" data-skin="pardo" style="width: 20px; height: 20px; border-radius: 50%; background: #c68642; border: 2px solid transparent; cursor: pointer;"></button>
+                                    <button class="skin-dot" data-skin="indio" style="width: 20px; height: 20px; border-radius: 50%; background: #d67c53; border: 2px solid transparent; cursor: pointer;"></button>
+                                    <button class="skin-dot" data-skin="negro" style="width: 20px; height: 20px; border-radius: 50%; background: #5c3818; border: 2px solid transparent; cursor: pointer;"></button>
+                                    <button class="skin-dot" data-skin="amarelo" style="width: 20px; height: 20px; border-radius: 50%; background: #f5e1c8; border: 2px solid transparent; cursor: pointer;"></button>
+                                </div>
+                            </div>
+                            <!-- Clothes colors selection -->
+                            <div class="option-row" style="display: flex; align-items: center; justify-content: space-between;">
+                                <span style="font-size: 0.85em; color: var(--text-muted);">Roupas Fitness:</span>
+                                <div class="color-picker-row" style="display: flex; gap: 8px;">
+                                    <button class="clothes-dot active-dot" data-color="blue" style="width: 20px; height: 20px; border-radius: 50%; background: #38bdf8; border: 2px solid transparent; cursor: pointer;"></button>
+                                    <button class="clothes-dot" data-color="green" style="width: 20px; height: 20px; border-radius: 50%; background: #a3e635; border: 2px solid transparent; cursor: pointer;"></button>
+                                    <button class="clothes-dot" data-color="pink" style="width: 20px; height: 20px; border-radius: 50%; background: #f87171; border: 2px solid transparent; cursor: pointer;"></button>
+                                    <button class="clothes-dot" data-color="purple" style="width: 20px; height: 20px; border-radius: 50%; background: #c084fc; border: 2px solid transparent; cursor: pointer;"></button>
+                                    <button class="clothes-dot" data-color="grey" style="width: 20px; height: 20px; border-radius: 50%; background: #4b5563; border: 2px solid transparent; cursor: pointer;"></button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- SVG Silhouette container -->
+                        <div class="avatar-svg-container" style="position: relative; width: 140px; height: 220px; background: rgba(0,0,0,0.25); border-radius: 15px; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(255,255,255,0.05); overflow: hidden;">
+                            <div id="avatar-display-box" style="width: 120px; height: 200px; position: relative; display: flex; align-items: center; justify-content: center;">
+                                <!-- SVGs injected dynamically by app.js -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Water Calculator -->
+                    <div class="water-calculator-box" style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); padding: 15px; border-radius: 15px; margin-bottom: 20px; text-align: left;">
+                        <h4 style="margin-bottom: 10px; font-size: 0.95em; color: var(--text-primary);"><i class="fa-solid fa-calculator" style="color: #38bdf8;"></i> Calcular Água Diária Ideal</h4>
+                        <div class="calc-inputs" style="display: flex; gap: 10px;">
+                            <div style="flex: 1;">
+                                <label style="font-size: 0.75em; color: var(--text-muted); display: block; margin-bottom: 4px;">Peso (kg)</label>
+                                <input type="number" id="water-weight-input" class="app-input" style="width: 100%; padding: 8px; border-radius: 8px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: white;" placeholder="ex: 70">
+                            </div>
+                            <div style="flex: 1;">
+                                <label style="font-size: 0.75em; color: var(--text-muted); display: block; margin-bottom: 4px;">Altura (cm)</label>
+                                <input type="number" id="water-height-input" class="app-input" style="width: 100%; padding: 8px; border-radius: 8px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: white;" placeholder="ex: 175">
+                            </div>
+                        </div>
+                        <button id="btn-calc-water" class="btn" style="width: 100%; margin-top: 12px; padding: 10px; border-radius: 8px; background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-weight: bold; cursor: pointer; font-size: 0.9em; transition: all 0.2s;">
+                            Calcular Ideal
+                        </button>
+                    </div>
+
+                    <!-- Water Hydration Stats Display -->
+                    <div class="water-progress-box" style="margin-bottom: 20px; text-align: left;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 0.9em;">
+                            <span style="color: var(--text-muted);">Consumo diário</span>
+                            <span id="water-percent-lbl" style="font-weight: bold; color: #38bdf8;">0%</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px;">
+                            <span style="font-size: 1.8em; font-weight: bold;" id="water-progress-lbl">0 <span style="font-size: 0.5em; color: var(--text-muted); font-weight: normal;">/ 2000 ml</span></span>
+                            <span style="font-size: 0.85em; color: var(--text-muted);" id="water-remaining-lbl">Faltam 2000 ml</span>
+                        </div>
+                        
+                        <!-- Water Progress Bar -->
+                        <div style="width: 100%; height: 10px; background: rgba(255,255,255,0.05); border-radius: 5px; overflow: hidden;">
+                            <div id="water-progress-bar-fill" style="width: 0%; height: 100%; background: linear-gradient(90deg, #38bdf8, #0ea5e9); border-radius: 5px; transition: width 0.4s ease;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Fast Log Buttons -->
+                    <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 15px;">
+                        <div style="display: flex; gap: 10px;">
+                            <button class="btn-log-water" data-amount="250" style="flex: 1; padding: 12px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); color: white; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px;">
+                                <i class="fa-solid fa-glass-water" style="color: #38bdf8; font-size: 1.3em;"></i>
+                                <span style="font-size: 0.85em; font-weight: bold;">+250 ml</span>
+                                <span style="font-size: 0.7em; color: var(--text-muted);">Copo pequeno</span>
+                            </button>
+                            <button class="btn-log-water" data-amount="500" style="flex: 1; padding: 12px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); color: white; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px;">
+                                <i class="fa-solid fa-bottle-water" style="color: #38bdf8; font-size: 1.3em;"></i>
+                                <span style="font-size: 0.85em; font-weight: bold;">+500 ml</span>
+                                <span style="font-size: 0.7em; color: var(--text-muted);">Garrafa média</span>
+                            </button>
+                        </div>
+                        <button id="btn-reset-water" class="btn" style="padding: 12px; font-size: 0.85em; border-radius: 8px; border: 1px solid rgba(239, 68, 68, 0.2); background: rgba(239, 68, 68, 0.05); color: #ef4444; cursor: pointer; font-weight: bold; width: 100%; transition: all 0.2s;">
+                            <i class="fa-solid fa-rotate-left"></i> Zerar Consumo de Hoje
+                        </button>
+                    </div>
+                </div>
+            </section>
         </main>
 
         <!-- Bottom Navigation Bar -->
@@ -340,6 +451,10 @@
             <button class="nav-btn" id="nav-btn-saved">
                 <i class="fa-solid fa-bookmark"></i>
                 <span>Salvas</span>
+            </button>
+            <button class="nav-btn" id="nav-btn-water">
+                <i class="fa-solid fa-droplet"></i>
+                <span>Água</span>
             </button>
             <button class="nav-btn" id="nav-btn-profile">
                 <i class="fa-solid fa-user"></i>

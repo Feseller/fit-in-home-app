@@ -1168,3 +1168,40 @@ body {
         transform: scale(1);
     }
 }
+
+/* ==========================================================================
+   WATER CONTROL TAB STYLES
+   ========================================================================== */
+.active-toggle {
+    background: var(--primary-gradient) !important;
+    border-color: rgba(56, 189, 248, 0.4) !important;
+    box-shadow: 0 4px 12px rgba(56, 189, 248, 0.2);
+}
+
+.skin-dot, .clothes-dot {
+    transition: all 0.2s ease;
+}
+
+.skin-dot:hover, .clothes-dot:hover {
+    transform: scale(1.2);
+}
+
+.active-dot {
+    border-color: #ffffff !important;
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+    transform: scale(1.15);
+}
+
+.btn-log-water {
+    transition: all 0.25s ease;
+}
+
+.btn-log-water:hover {
+    background: rgba(255, 255, 255, 0.08) !important;
+    transform: translateY(-2px);
+    border-color: rgba(56, 189, 248, 0.3) !important;
+}
+
+.btn-log-water:active {
+    transform: translateY(0);
+}
