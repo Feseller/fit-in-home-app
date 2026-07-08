@@ -75,7 +75,11 @@ async function findUserByEmail(email) {
 
     if (usersCollection) {
         try {
-            return await usersCollection.findOne({ email: searchEmail });
+            const dbPromise = usersCollection.findOne({ email: searchEmail });
+            const timeoutPromise = new Promise((_, reject) =>
+                setTimeout(() => reject(new Error('MongoDB findOne timeout')), 4000)
+            );
+            return await Promise.race([dbPromise, timeoutPromise]);
         } catch (dbErr) {
             console.error("⚠️ Erro ao buscar no MongoDB. Usando busca local fallback...", dbErr);
         }
@@ -98,11 +102,15 @@ async function saveUser(email, password, plan = 'annual') {
 
     if (usersCollection) {
         try {
-            await usersCollection.updateOne(
+            const dbPromise = usersCollection.updateOne(
                 { email: newEmail },
                 { $set: newUser },
                 { upsert: true }
             );
+            const timeoutPromise = new Promise((_, reject) =>
+                setTimeout(() => reject(new Error('MongoDB updateOne timeout')), 4000)
+            );
+            await Promise.race([dbPromise, timeoutPromise]);
             console.log(`[DB] Usuário ${newEmail} salvo com sucesso no MongoDB.`);
             return;
         } catch (dbErr) {
@@ -126,7 +134,11 @@ async function deleteUserByEmail(email) {
     const searchEmail = email.toLowerCase().trim();
     if (usersCollection) {
         try {
-            await usersCollection.deleteOne({ email: searchEmail });
+            const dbPromise = usersCollection.deleteOne({ email: searchEmail });
+            const timeoutPromise = new Promise((_, reject) =>
+                setTimeout(() => reject(new Error('MongoDB deleteOne timeout')), 4000)
+            );
+            await Promise.race([dbPromise, timeoutPromise]);
             console.log(`[DB] Usuário ${searchEmail} deletado com sucesso do MongoDB.`);
             return;
         } catch (dbErr) {
