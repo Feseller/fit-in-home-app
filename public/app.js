@@ -691,9 +691,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const clothingColors = {
         blue: '#38bdf8',
         green: '#a3e635',
-        pink: '#f87171',
         purple: '#c084fc',
-        g    function loadWaterState() {
+        grey: '#4b5563'
+    };
+
+    function loadWaterState() {
         const saved = JSON.parse(localStorage.getItem('fit_em_casa_water'));
         const today = new Date().toDateString();
         if (saved) {
