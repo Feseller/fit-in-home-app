@@ -425,7 +425,11 @@ app.post('/api/webhook-kiwify', async (req, res) => {
         const customer = payload.customer;
         const subscription = payload.subscription;
 
+        console.log('[KIWIFY WEBHOOK] Status resolvido:', orderStatus);
+        console.log('[KIWIFY WEBHOOK] Dados do cliente:', customer ? JSON.stringify(customer) : 'Não fornecido');
+
         if (!customer || !customer.email) {
+            console.log('[KIWIFY WEBHOOK] Abortado: Dados do cliente ausentes ou inválidos.');
             return res.status(400).json({ error: 'Dados do cliente inválidos no payload.' });
         }
 
