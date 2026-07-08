@@ -415,6 +415,30 @@ app.post('/api/auth/login', async (req, res) => {
     }
 });
 
+// Change Password Endpoint
+app.post('/api/auth/change-password', async (req, res) => {
+    const { email, currentPassword, newPassword } = req.body;
+
+    if (!email || !currentPassword || !newPassword) {
+        return res.status(400).json({ success: false, error: 'Preencha todos os campos.' });
+    }
+
+    try {
+        const user = await findUserByEmail(email);
+        if (!user || user.password !== currentPassword) {
+            return res.status(401).json({ success: false, error: 'Senha atual incorreta.' });
+        }
+
+        // Save updated user password to DB/local
+        await saveUser(email, newPassword, user.plan || 'anual');
+        console.log(`[AUTH] Senha do usuário ${email} alterada com sucesso.`);
+        return res.json({ success: true, message: 'Senha alterada com sucesso.' });
+    } catch (err) {
+        console.error('Erro ao alterar senha:', err);
+        return res.status(500).json({ success: false, error: 'Erro interno ao alterar senha.' });
+    }
+});
+
 // Kiwify Webhook Endpoint
 app.post('/api/webhook-kiwify', async (req, res) => {
     const payload = req.body;

@@ -83,6 +83,56 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    const formChangePassword = document.getElementById('form-change-password');
+    if (formChangePassword) {
+        formChangePassword.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const currentPassword = document.getElementById('change-current-password').value.trim();
+            const newPassword = document.getElementById('change-new-password').value.trim();
+            const msgSuccess = document.getElementById('change-password-message');
+            const msgError = document.getElementById('change-password-error');
+            const email = localStorage.getItem('userEmail');
+
+            if (!email) {
+                msgError.textContent = 'Erro: Usuário não identificado. Recarregue a página.';
+                msgError.classList.remove('d-none');
+                return;
+            }
+
+            if (newPassword.length < 6) {
+                msgError.textContent = 'A nova senha deve ter no mínimo 6 caracteres.';
+                msgError.classList.remove('d-none');
+                msgSuccess.classList.add('d-none');
+                return;
+            }
+
+            fetch('/api/auth/change-password', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email, currentPassword, newPassword })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    msgSuccess.textContent = 'Senha atualizada com sucesso!';
+                    msgSuccess.classList.remove('d-none');
+                    msgError.classList.add('d-none');
+                    formChangePassword.reset();
+                } else {
+                    msgError.textContent = data.error || 'Erro ao alterar a senha.';
+                    msgError.classList.remove('d-none');
+                    msgSuccess.classList.add('d-none');
+                }
+            })
+            .catch(err => {
+                console.error('Erro ao conectar ao servidor:', err);
+                msgError.textContent = 'Erro ao conectar ao servidor. Tente novamente mais tarde.';
+                msgError.classList.remove('d-none');
+                msgSuccess.classList.add('d-none');
+            });
+        });
+    }
+
     // Initialize check
     checkLoginStatus();
 

@@ -305,6 +305,26 @@
                     </div>
                 </div>
                 
+                <!-- Change Password Form -->
+                <div class="profile-settings-box" style="margin-top: 20px;">
+                    <h4 style="margin-bottom: 12px; font-size: 1.1em; color: var(--text-primary);"><i class="fa-solid fa-key" style="color: var(--primary-color);"></i> Alterar Senha</h4>
+                    <form id="form-change-password">
+                        <div class="form-group-app" style="margin-bottom: 10px;">
+                            <label for="change-current-password" style="font-size: 0.85em; display: block; margin-bottom: 5px;">Senha Atual</label>
+                            <input type="password" id="change-current-password" class="app-input" required placeholder="Digite sua senha atual" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); color: white;">
+                        </div>
+                        <div class="form-group-app" style="margin-bottom: 10px;">
+                            <label for="change-new-password" style="font-size: 0.85em; display: block; margin-bottom: 5px;">Nova Senha</label>
+                            <input type="password" id="change-new-password" class="app-input" required placeholder="Mínimo 6 caracteres" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); color: white;">
+                        </div>
+                        <button type="submit" class="btn" style="width: 100%; margin-top: 5px; padding: 12px; border-radius: 8px; background: var(--primary-gradient); color: white; border: none; font-weight: bold; cursor: pointer;">
+                            Atualizar Senha
+                        </button>
+                        <div id="change-password-message" class="d-none" style="margin-top: 8px; font-size: 0.9em; text-align: center; color: #10b981;"></div>
+                        <div id="change-password-error" class="d-none" style="margin-top: 8px; font-size: 0.9em; text-align: center; color: #ef4444;"></div>
+                    </form>
+                </div>
+                
                 <button class="btn btn-outline" id="btn-logout" style="margin-top: 25px; border: 1px solid rgba(239, 68, 68, 0.3); color: #ef4444; background: rgba(239, 68, 68, 0.05); width: 100%;">
                     <i class="fa-solid fa-right-from-bracket"></i> Sair da Conta
                 </button>
