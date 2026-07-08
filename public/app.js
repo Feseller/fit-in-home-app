@@ -729,173 +729,50 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function renderAvatar() {
-        const box = document.getElementById('avatar-display-box');
-        if (!box) return;
+        const imgWeak = document.getElementById('avatar-img-weak');
+        const imgHealthy = document.getElementById('avatar-img-healthy');
+        const clipper = document.getElementById('avatar-healthy-clipper');
+        if (!imgWeak || !imgHealthy || !clipper) return;
 
-        const skinHex = skinColors[waterState.skin] || skinColors.branco;
-        const clothesHex = clothingColors[waterState.color] || clothingColors.blue;
-        const percent = Math.min(100, Math.max(0, (waterState.consumed / waterState.goal) * 100));
-        const rectY = 200 - (percent * 2);
-        const rectHeight = percent * 2;
-
-        let svgHtml = '';
-
-        if (waterState.gender === 'male') {
-            svgHtml = `
-            <svg viewBox="0 0 100 200" width="120" height="200" xmlns="http://www.w3.org/2000/svg" style="width:100%; height:100%;">
-              <defs>
-                <clipPath id="water-clip-male">
-                  <rect id="clip-rect-male" x="0" y="${rectY}" width="100" height="${rectHeight}" style="transition: y 0.4s ease, height 0.4s ease;" />
-                </clipPath>
-              </defs>
-              
-              <!-- WEAK AVATAR (Grayscale/Unhealthy) -->
-              <g opacity="0.35" style="filter: saturate(30%) brightness(80%);">
-                <!-- Hair -->
-                <path d="M 33 22 C 30 14, 70 14, 67 22 C 70 26, 68 30, 65 30 C 60 25, 40 25, 35 30 C 32 30, 30 26, 33 22 Z" fill="#475569" />
-                <!-- Head -->
-                <ellipse cx="50" cy="30" rx="14" ry="16" fill="#e2e8f0" />
-                <!-- Neck -->
-                <rect x="46" y="44" width="8" height="10" rx="2" fill="#e2e8f0" />
-                <!-- Torso (Shirt) -->
-                <path d="M 36 54 L 64 54 C 68 62, 65 80, 63 110 L 37 110 C 35 80, 32 62, 36 54 Z" fill="#64748b" />
-                <path d="M 36 54 C 38 48, 42 46, 44 54 Z" fill="#64748b" />
-                <path d="M 64 54 C 62 48, 58 46, 56 54 Z" fill="#64748b" />
-                <!-- Left Arm -->
-                <path d="M 32 54 C 20 62, 14 74, 18 96 C 21 98, 26 95, 25 88 C 23 80, 26 70, 33 64 Z" fill="#e2e8f0" />
-                <!-- Right Arm -->
-                <path d="M 68 54 C 80 62, 86 74, 82 96 C 79 98, 74 95, 75 88 C 77 80, 74 70, 67 64 Z" fill="#e2e8f0" />
-                <!-- Shorts -->
-                <path d="M 35 110 L 65 110 L 67 138 C 67 142, 52 142, 51 138 L 50 120 L 49 138 C 48 142, 33 142, 33 138 Z" fill="#475569" />
-                <!-- Left Leg -->
-                <path d="M 37 138 C 36 155, 34 172, 38 190 L 46 190 C 47 172, 45 155, 45 138 Z" fill="#e2e8f0" />
-                <!-- Right Leg -->
-                <path d="M 55 138 C 55 155, 53 172, 54 190 L 62 190 C 64 172, 62 155, 63 138 Z" fill="#e2e8f0" />
-                <!-- Shoes -->
-                <path d="M 34 190 L 47 190 C 48 194, 33 198, 33 194 Z" fill="#334155" />
-                <rect x="33" y="196" width="15" height="4" rx="1" fill="#cbd5e1" />
-                <path d="M 53 190 L 66 190 C 67 194, 52 198, 52 194 Z" fill="#334155" />
-                <rect x="52" y="196" width="15" height="4" rx="1" fill="#cbd5e1" />
-                <!-- Weak face -->
-                <path d="M 46 34 Q 50 31 54 34" stroke="#475569" stroke-width="1.8" fill="none" stroke-linecap="round" />
-                <circle cx="44" cy="28" r="1.2" fill="#475569" />
-                <circle cx="56" cy="28" r="1.2" fill="#475569" />
-              </g>
-
-              <!-- HEALTHY AVATAR (Full Color - Clipped by Hydration level) -->
-              <g clip-path="url(#water-clip-male)">
-                <!-- Hair -->
-                <path d="M 33 22 C 30 14, 70 14, 67 22 C 70 26, 68 30, 65 30 C 60 25, 40 25, 35 30 C 32 30, 30 26, 33 22 Z" fill="#1e293b" />
-                <!-- Head -->
-                <ellipse cx="50" cy="30" rx="14" ry="16" fill="${skinHex}" />
-                <!-- Neck -->
-                <rect x="46" y="44" width="8" height="10" rx="2" fill="${skinHex}" />
-                <!-- Torso (Shirt) -->
-                <path d="M 36 54 L 64 54 C 68 62, 65 80, 63 110 L 37 110 C 35 80, 32 62, 36 54 Z" fill="${clothesHex}" />
-                <path d="M 36 54 C 38 48, 42 46, 44 54 Z" fill="${clothesHex}" />
-                <path d="M 64 54 C 62 48, 58 46, 56 54 Z" fill="${clothesHex}" />
-                <!-- Left Arm -->
-                <path d="M 32 54 C 20 62, 14 74, 18 96 C 21 98, 26 95, 25 88 C 23 80, 26 70, 33 64 Z" fill="${skinHex}" />
-                <!-- Right Arm -->
-                <path d="M 68 54 C 80 62, 86 74, 82 96 C 79 98, 74 95, 75 88 C 77 80, 74 70, 67 64 Z" fill="${skinHex}" />
-                <!-- Shorts -->
-                <path d="M 35 110 L 65 110 L 67 138 C 67 142, 52 142, 51 138 L 50 120 L 49 138 C 48 142, 33 142, 33 138 Z" fill="#1e293b" />
-                <!-- Left Leg -->
-                <path d="M 37 138 C 36 155, 34 172, 38 190 L 46 190 C 47 172, 45 155, 45 138 Z" fill="${skinHex}" />
-                <!-- Right Leg -->
-                <path d="M 55 138 C 55 155, 53 172, 54 190 L 62 190 C 64 172, 62 155, 63 138 Z" fill="${skinHex}" />
-                <!-- Shoes -->
-                <path d="M 34 190 L 47 190 C 48 194, 33 198, 33 194 Z" fill="${clothesHex}" />
-                <rect x="33" y="196" width="15" height="4" rx="1" fill="#ffffff" />
-                <path d="M 53 190 L 66 190 C 67 194, 52 198, 52 194 Z" fill="${clothesHex}" />
-                <rect x="52" y="196" width="15" height="4" rx="1" fill="#ffffff" />
-                <!-- Happy face -->
-                <path d="M 45 32 Q 50 36 55 32" stroke="#1a202c" stroke-width="1.8" fill="none" stroke-linecap="round" />
-                <circle cx="44" cy="28" r="1.2" fill="#1a202c" />
-                <circle cx="56" cy="28" r="1.2" fill="#1a202c" />
-                <circle cx="40" cy="31" r="2" fill="#ff8a80" opacity="0.6" />
-                <circle cx="60" cy="31" r="2" fill="#ff8a80" opacity="0.6" />
-              </g>
-            </svg>`;
-        } else {
-            svgHtml = `
-            <svg viewBox="0 0 100 200" width="120" height="200" xmlns="http://www.w3.org/2000/svg" style="width:100%; height:100%;">
-              <defs>
-                <clipPath id="water-clip-female">
-                  <rect id="clip-rect-female" x="0" y="${rectY}" width="100" height="${rectHeight}" style="transition: y 0.4s ease, height 0.4s ease;" />
-                </clipPath>
-              </defs>
-              
-              <!-- WEAK AVATAR (Grayscale/Unhealthy) -->
-              <g opacity="0.35" style="filter: saturate(30%) brightness(80%);">
-                <!-- Hair -->
-                <path d="M 35 23 C 32 15, 68 15, 65 23 C 68 25, 66 28, 62 28 C 57 24, 43 24, 38 28 C 34 28, 32 25, 35 23 Z" fill="#475569" />
-                <path d="M 62 23 C 74 23, 82 35, 78 50 C 74 44, 66 32, 62 23 Z" fill="#475569" />
-                <!-- Head -->
-                <ellipse cx="50" cy="30" rx="13" ry="15" fill="#e2e8f0" />
-                <!-- Neck -->
-                <rect x="47" y="43" width="6" height="10" rx="1" fill="#e2e8f0" />
-                <!-- Torso (Top) -->
-                <path d="M 37 54 L 63 54 C 66 65, 64 82, 61 82 L 39 82 C 36 82, 34 65, 37 54 Z" fill="#64748b" />
-                <path d="M 37 54 C 39 48, 41 46, 43 54 Z" fill="#64748b" />
-                <path d="M 63 54 C 61 48, 59 46, 57 54 Z" fill="#64748b" />
-                <!-- Waist -->
-                <path d="M 40 82 L 60 82 C 59 90, 57 98, 55 98 L 45 98 C 43 98, 41 90, 40 82 Z" fill="#e2e8f0" />
-                <!-- Left Arm -->
-                <path d="M 35 54 C 25 60, 20 70, 24 92 C 27 94, 31 92, 30 86 C 28 78, 31 70, 36 62 Z" fill="#e2e8f0" />
-                <!-- Right Arm -->
-                <path d="M 65 54 C 75 60, 80 70, 76 92 C 73 94, 69 92, 70 86 C 72 78, 69 70, 64 62 Z" fill="#e2e8f0" />
-                <!-- Leggings -->
-                <path d="M 43 98 L 57 98 C 61 106, 62 135, 62 190 L 53 190 C 53 150, 52 140, 50 140 C 48 140, 47 150, 47 190 L 38 190 C 38 135, 39 106, 43 98 Z" fill="#475569" />
-                <!-- Shoes -->
-                <path d="M 36 190 L 48 190 C 49 194, 35 198, 35 194 Z" fill="#334155" />
-                <rect x="35" y="196" width="14" height="4" rx="1" fill="#cbd5e1" />
-                <path d="M 52 190 L 64 190 C 65 194, 51 198, 51 194 Z" fill="#334155" />
-                <rect x="51" y="196" width="14" height="4" rx="1" fill="#cbd5e1" />
-                <!-- Weak face -->
-                <path d="M 46 34 Q 50 31 54 34" stroke="#475569" stroke-width="1.8" fill="none" stroke-linecap="round" />
-                <circle cx="44" cy="28" r="1.2" fill="#475569" />
-                <circle cx="56" cy="28" r="1.2" fill="#475569" />
-              </g>
-
-              <!-- HEALTHY AVATAR (Full Color - Clipped by Hydration level) -->
-              <g clip-path="url(#water-clip-female)">
-                <!-- Hair -->
-                <path d="M 35 23 C 32 15, 68 15, 65 23 C 68 25, 66 28, 62 28 C 57 24, 43 24, 38 28 C 34 28, 32 25, 35 23 Z" fill="#1a202c" />
-                <path d="M 62 23 C 74 23, 82 35, 78 50 C 74 44, 66 32, 62 23 Z" fill="#1a202c" />
-                <circle cx="62" cy="23" r="3" fill="${clothesHex}" />
-                <!-- Head -->
-                <ellipse cx="50" cy="30" rx="13" ry="15" fill="${skinHex}" />
-                <!-- Neck -->
-                <rect x="47" y="43" width="6" height="10" rx="1" fill="${skinHex}" />
-                <!-- Torso (Top) -->
-                <path d="M 37 54 L 63 54 C 66 65, 64 82, 61 82 L 39 82 C 36 82, 34 65, 37 54 Z" fill="${clothesHex}" />
-                <path d="M 37 54 C 39 48, 41 46, 43 54 Z" fill="${clothesHex}" />
-                <path d="M 63 54 C 61 48, 59 46, 57 54 Z" fill="${clothesHex}" />
-                <!-- Waist -->
-                <path d="M 40 82 L 60 82 C 59 90, 57 98, 55 98 L 45 98 C 43 98, 41 90, 40 82 Z" fill="${skinHex}" />
-                <!-- Left Arm -->
-                <path d="M 35 54 C 25 60, 20 70, 24 92 C 27 94, 31 92, 30 86 C 28 78, 31 70, 36 62 Z" fill="${skinHex}" />
-                <!-- Right Arm -->
-                <path d="M 65 54 C 75 60, 80 70, 76 92 C 73 94, 69 92, 70 86 C 72 78, 69 70, 64 62 Z" fill="${skinHex}" />
-                <!-- Leggings -->
-                <path d="M 43 98 L 57 98 C 61 106, 62 135, 62 190 L 53 190 C 53 150, 52 140, 50 140 C 48 140, 47 150, 47 190 L 38 190 C 38 135, 39 106, 43 98 Z" fill="#1e293b" />
-                <!-- Shoes -->
-                <path d="M 36 190 L 48 190 C 49 194, 35 198, 35 194 Z" fill="${clothesHex}" />
-                <rect x="35" y="196" width="14" height="4" rx="1" fill="#ffffff" />
-                <path d="M 52 190 L 64 190 C 65 194, 51 198, 51 194 Z" fill="${clothesHex}" />
-                <rect x="51" y="196" width="14" height="4" rx="1" fill="#ffffff" />
-                <!-- Happy face -->
-                <path d="M 45 32 Q 50 36 55 32" stroke="#1a202c" stroke-width="1.8" fill="none" stroke-linecap="round" />
-                <circle cx="44" cy="28" r="1.2" fill="#1a202c" />
-                <circle cx="56" cy="28" r="1.2" fill="#1a202c" />
-                <circle cx="40" cy="31" r="2.2" fill="#ff8a80" opacity="0.65" />
-                <circle cx="60" cy="31" r="2.2" fill="#ff8a80" opacity="0.65" />
-              </g>
-            </svg>`;
+        // 1. Update source image depending on gender selection
+        const imgSrc = waterState.gender === 'male' ? 'assets/avatar_male.jpg' : 'assets/avatar_female.jpg';
+        if (imgWeak.getAttribute('src') !== imgSrc) {
+            imgWeak.setAttribute('src', imgSrc);
+        }
+        if (imgHealthy.getAttribute('src') !== imgSrc) {
+            imgHealthy.setAttribute('src', imgSrc);
         }
 
-        box.innerHTML = svgHtml;
+        // 2. Set the vertical hydration fill height (rises from bottom to top)
+        const percent = Math.min(100, Math.max(0, (waterState.consumed / waterState.goal) * 100));
+        clipper.style.height = `${percent}%`;
+
+        // 3. Build interactive customization filters using CSS filters on the healthy image
+        let filterStr = '';
+        if (waterState.skin === 'pardo') {
+            filterStr += ' sepia(0.3) brightness(0.8) contrast(1.1)';
+        } else if (waterState.skin === 'indio') {
+            filterStr += ' sepia(0.2) saturate(1.4) hue-rotate(-15deg) brightness(0.85)';
+        } else if (waterState.skin === 'negro') {
+            filterStr += ' sepia(0.4) brightness(0.55) contrast(1.2)';
+        } else if (waterState.skin === 'amarelo') {
+            filterStr += ' sepia(0.1) saturate(1.2) brightness(1.02)';
+        }
+
+        // Clothing shifts depending on selected color
+        if (waterState.color === 'green') {
+            filterStr += waterState.gender === 'male' ? ' hue-rotate(90deg)' : ' hue-rotate(240deg)';
+        } else if (waterState.color === 'pink') {
+            filterStr += waterState.gender === 'male' ? ' hue-rotate(180deg)' : '';
+        } else if (waterState.color === 'blue') {
+            filterStr += waterState.gender === 'male' ? '' : ' hue-rotate(180deg)';
+        } else if (waterState.color === 'purple') {
+            filterStr += waterState.gender === 'male' ? ' hue-rotate(130deg)' : ' hue-rotate(-60deg)';
+        } else if (waterState.color === 'grey') {
+            filterStr += ' saturate(0.2) brightness(0.9)';
+        }
+
+        imgHealthy.style.filter = filterStr;
     }
 
     function renderWaterCalendar() {
