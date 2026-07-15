@@ -30,7 +30,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const password = loginPasswordInput.value.trim();
 
             if (!email || !password) {
-                loginError.textContent = 'Preencha todos os campos.';
+                loginError.textContent = 'Please fill in all fields.';
                 loginError.classList.remove('d-none');
                 return;
             }
@@ -43,7 +43,7 @@ document.addEventListener('DOMContentLoaded', () => {
             })
             .then(res => {
                 if (!res.ok) {
-                    throw new Error('Credenciais incorretas');
+                    throw new Error('Incorrect credentials');
                 }
                 return res.json();
             })
@@ -55,21 +55,21 @@ document.addEventListener('DOMContentLoaded', () => {
                     loginError.classList.add('d-none');
                     showScreen('home');
                 } else {
-                    loginError.textContent = data.error || 'E-mail ou senha incorretos.';
+                    loginError.textContent = data.error || 'Incorrect email or password.';
                     loginError.classList.remove('d-none');
                 }
             })
             .catch(err => {
-                console.warn('Erro ao conectar ao servidor. Tentando validação offline...', err);
+                console.warn('Error connecting to server. Attempting offline fallback...', err);
                 // Fallback to local dev login
-                if (email.toLowerCase() === 'casal@fitemcasa.com' && password === 'fitemcasa') {
+                if (email.toLowerCase() === 'couple@fitinhome.com' && password === 'fitinhome') {
                     localStorage.setItem('isLoggedIn', 'true');
                     localStorage.setItem('userEmail', email.toLowerCase());
                     screenLogin.classList.add('d-none');
                     loginError.classList.add('d-none');
                     showScreen('home');
                 } else {
-                    loginError.textContent = 'E-mail ou senha incorretos.';
+                    loginError.textContent = 'Incorrect email or password.';
                     loginError.classList.remove('d-none');
                 }
             });
@@ -94,13 +94,13 @@ document.addEventListener('DOMContentLoaded', () => {
             const email = localStorage.getItem('userEmail');
 
             if (!email) {
-                msgError.textContent = 'Erro: Usuário não identificado. Recarregue a página.';
+                msgError.textContent = 'Error: User not identified. Please reload the page.';
                 msgError.classList.remove('d-none');
                 return;
             }
 
             if (newPassword.length < 6) {
-                msgError.textContent = 'A nova senha deve ter no mínimo 6 caracteres.';
+                msgError.textContent = 'The new password must be at least 6 characters.';
                 msgError.classList.remove('d-none');
                 msgSuccess.classList.add('d-none');
                 return;
@@ -114,19 +114,19 @@ document.addEventListener('DOMContentLoaded', () => {
             .then(res => res.json())
             .then(data => {
                 if (data.success) {
-                    msgSuccess.textContent = 'Senha atualizada com sucesso!';
+                    msgSuccess.textContent = 'Password updated successfully!';
                     msgSuccess.classList.remove('d-none');
                     msgError.classList.add('d-none');
                     formChangePassword.reset();
                 } else {
-                    msgError.textContent = data.error || 'Erro ao alterar a senha.';
+                    msgError.textContent = data.error || 'Error changing password.';
                     msgError.classList.remove('d-none');
                     msgSuccess.classList.add('d-none');
                 }
             })
             .catch(err => {
-                console.error('Erro ao conectar ao servidor:', err);
-                msgError.textContent = 'Erro ao conectar ao servidor. Tente novamente mais tarde.';
+                console.error('Error connecting to server:', err);
+                msgError.textContent = 'Error connecting to server. Please try again later.';
                 msgError.classList.remove('d-none');
                 msgSuccess.classList.add('d-none');
             });
@@ -146,7 +146,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function loadProfilePicture() {
         const storedPic = localStorage.getItem('profile_picture');
         if (storedPic && avatarDisplayContent) {
-            avatarDisplayContent.innerHTML = `<img src="${storedPic}" alt="Foto de perfil">`;
+            avatarDisplayContent.innerHTML = `<img src="${storedPic}" alt="Profile picture">`;
         }
     }
 
@@ -159,7 +159,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const file = e.target.files[0];
             if (file) {
                 if (!file.type.startsWith('image/')) {
-                    alert('Por favor, selecione uma imagem válida.');
+                    alert('Please select a valid image.');
                     return;
                 }
 
@@ -170,10 +170,10 @@ document.addEventListener('DOMContentLoaded', () => {
                     try {
                         localStorage.setItem('profile_picture', base64Data);
                         if (avatarDisplayContent) {
-                            avatarDisplayContent.innerHTML = `<img src="${base64Data}" alt="Foto de perfil">`;
+                            avatarDisplayContent.innerHTML = `<img src="${base64Data}" alt="Profile picture">`;
                         }
                     } catch (e) {
-                        alert('A imagem selecionada é muito grande. Escolha uma foto menor (até 2MB).');
+                        alert('The selected image is too large. Choose a smaller photo (under 2MB).');
                     }
                 };
                 reader.readAsDataURL(file);
@@ -297,7 +297,7 @@ document.addEventListener('DOMContentLoaded', () => {
         
         // Prevent duplicates in selection
         if (selectedIngredients.includes(text)) {
-            alert('Este ingrediente já está selecionado!');
+            alert('This ingredient is already selected!');
             inputCustomIngredient.value = '';
             return;
         }
@@ -350,7 +350,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     /* ==========================================================================
-       3. API INTEGRATION (GEMINI 1.5 FLASH CALLS)
+       3. API INTEGRATION (GEMINI FLASH CALLS)
        ========================================================================== */
     const appLoader = document.getElementById('app-loader');
     const apiStatus = document.getElementById('api-status');
@@ -376,9 +376,9 @@ document.addEventListener('DOMContentLoaded', () => {
             
             return remaining;
         } catch (error) {
-            console.error('Falha ao obter status do limite:', error);
+            console.error('Failed to retrieve limit status:', error);
             apiStatus.classList.remove('online');
-            statusText.textContent = 'Modo Offline';
+            statusText.textContent = 'Offline Mode';
             return 5;
         }
     }
@@ -408,14 +408,15 @@ document.addEventListener('DOMContentLoaded', () => {
                     notes: notes,
                     goal: goal,
                     diet: diet,
-                    level: level
+                    level: level,
+                    lang: 'en'
                 })
             });
             
             const data = await res.json();
             
             if (!res.ok) {
-                throw new Error(data.error || 'Erro desconhecido');
+                throw new Error(data.error || 'Unknown error');
             }
             
             currentRecipe = data.recipe;
@@ -430,7 +431,7 @@ document.addEventListener('DOMContentLoaded', () => {
             showScreen('recipe');
             
         } catch (error) {
-            alert(`⚠️ Erro: ${error.message}\nVocê já gerou 5 receitas hoje ou sua chave não está configurada.`);
+            alert(`⚠️ Error: ${error.message}\nYou have reached the limit of 5 recipes generated today or your API key is invalid.`);
         } finally {
             appLoader.classList.add('d-none');
         }
@@ -438,19 +439,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function displayRecipe(recipe) {
         // Elements
-        document.getElementById('r-title').textContent = recipe.titulo;
-        document.getElementById('r-time').textContent = recipe.tempo_preparo;
-        document.getElementById('r-kcal').textContent = recipe.calorias;
-        document.getElementById('r-kcal-highlight').textContent = recipe.calorias;
+        document.getElementById('r-title').textContent = recipe.title;
+        document.getElementById('r-time').textContent = recipe.prep_time;
+        document.getElementById('r-kcal').textContent = recipe.calories;
+        document.getElementById('r-kcal-highlight').textContent = recipe.calories;
         
-        document.getElementById('macro-prot').textContent = recipe.macros.proteina;
-        document.getElementById('macro-carb').textContent = recipe.macros.carboidrato;
-        document.getElementById('macro-fat').textContent = recipe.macros.gordura;
+        document.getElementById('macro-prot').textContent = recipe.macros.protein;
+        document.getElementById('macro-carb').textContent = recipe.macros.carbohydrates;
+        document.getElementById('macro-fat').textContent = recipe.macros.fat;
 
         // Ingredients Used list
         const ingredientsContainer = document.getElementById('r-ingredients');
         ingredientsContainer.innerHTML = '';
-        recipe.ingredientes_utilizados.forEach(item => {
+        recipe.used_ingredients.forEach(item => {
             const li = document.createElement('li');
             li.textContent = item;
             ingredientsContainer.appendChild(li);
@@ -459,25 +460,25 @@ document.addEventListener('DOMContentLoaded', () => {
         // Steps List
         const stepsContainer = document.getElementById('r-steps');
         stepsContainer.innerHTML = '';
-        recipe.modo_preparo.forEach(step => {
+        recipe.directions.forEach(step => {
             const li = document.createElement('li');
             li.textContent = step;
             stepsContainer.appendChild(li);
         });
 
         // Setup timer initial value
-        initTimer(recipe.tempo_preparo);
+        initTimer(recipe.prep_time);
 
         // Check if already favorited
         const saved = getSavedRecipes();
-        const isAlreadySaved = saved.some(item => item.titulo === recipe.titulo);
+        const isAlreadySaved = saved.some(item => item.title === recipe.title);
         const btnSave = document.getElementById('btn-save-recipe');
         
         if (isAlreadySaved) {
-            btnSave.innerHTML = '<i class="fa-solid fa-check"></i> Receita Salva';
+            btnSave.innerHTML = '<i class="fa-solid fa-check"></i> Recipe Saved';
             btnSave.setAttribute('disabled', 'true');
         } else {
-            btnSave.innerHTML = '<i class="fa-solid fa-bookmark"></i> Salvar esta Receita';
+            btnSave.innerHTML = '<i class="fa-solid fa-bookmark"></i> Save this Recipe';
             btnSave.removeAttribute('disabled');
         }
     }
@@ -509,13 +510,13 @@ document.addEventListener('DOMContentLoaded', () => {
             // Pause
             clearInterval(timerInterval);
             timerInterval = null;
-            btnTimerToggle.innerHTML = '<i class="fa-solid fa-play"></i> Continuar';
+            btnTimerToggle.innerHTML = '<i class="fa-solid fa-play"></i> Resume';
             timerCircle.classList.remove('running');
         } else {
             // Start
             if (totalSeconds <= 0) return;
             timerCircle.classList.add('running');
-            btnTimerToggle.innerHTML = '<i class="fa-solid fa-pause"></i> Pausar';
+            btnTimerToggle.innerHTML = '<i class="fa-solid fa-pause"></i> Pause';
             
             timerInterval = setInterval(() => {
                 totalSeconds--;
@@ -524,9 +525,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (totalSeconds <= 0) {
                     clearInterval(timerInterval);
                     timerInterval = null;
-                    btnTimerToggle.innerHTML = '<i class="fa-solid fa-circle-check"></i> Pronto!';
+                    btnTimerToggle.innerHTML = '<i class="fa-solid fa-circle-check"></i> Ready!';
                     timerCircle.classList.remove('running');
-                    alert('⏰ Sua receita rápida está pronta! Bom apetite!');
+                    alert('⏰ Your express healthy recipe is ready! Enjoy your meal!');
                 }
             }, 1000);
         }
@@ -535,14 +536,14 @@ document.addEventListener('DOMContentLoaded', () => {
     function resetTimer() {
         clearInterval(timerInterval);
         timerInterval = null;
-        btnTimerToggle.innerHTML = '<i class="fa-solid fa-play"></i> Iniciar';
+        btnTimerToggle.innerHTML = '<i class="fa-solid fa-play"></i> Start';
         timerCircle.classList.remove('running');
     }
 
     btnTimerToggle.addEventListener('click', toggleTimer);
     btnTimerReset.addEventListener('click', () => {
         if (currentRecipe) {
-            initTimer(currentRecipe.tempo_preparo);
+            initTimer(currentRecipe.prep_time);
         }
     });
 
@@ -552,30 +553,30 @@ document.addEventListener('DOMContentLoaded', () => {
     const btnSaveRecipe = document.getElementById('btn-save-recipe');
     
     function getSavedRecipes() {
-        const data = localStorage.getItem('fit_em_casa_saved');
+        const data = localStorage.getItem('fit_in_home_saved');
         return data ? JSON.parse(data) : [];
     }
 
     function saveRecipe(recipe) {
         const saved = getSavedRecipes();
         // Avoid duplicates
-        if (!saved.some(item => item.titulo === recipe.titulo)) {
+        if (!saved.some(item => item.title === recipe.title)) {
             saved.push(recipe);
-            localStorage.setItem('fit_em_casa_saved', JSON.stringify(saved));
+            localStorage.setItem('fit_in_home_saved', JSON.stringify(saved));
         }
     }
 
     function deleteRecipe(title) {
         let saved = getSavedRecipes();
-        saved = saved.filter(item => item.titulo !== title);
-        localStorage.setItem('fit_em_casa_saved', JSON.stringify(saved));
+        saved = saved.filter(item => item.title !== title);
+        localStorage.setItem('fit_in_home_saved', JSON.stringify(saved));
         renderSavedRecipes();
     }
 
     btnSaveRecipe.addEventListener('click', () => {
         if (currentRecipe) {
             saveRecipe(currentRecipe);
-            btnSaveRecipe.innerHTML = '<i class="fa-solid fa-check"></i> Receita Salva';
+            btnSaveRecipe.innerHTML = '<i class="fa-solid fa-check"></i> Recipe Saved';
             btnSaveRecipe.setAttribute('disabled', 'true');
         }
     });
@@ -603,13 +604,13 @@ document.addEventListener('DOMContentLoaded', () => {
             
             div.innerHTML = `
                 <div class="saved-info">
-                    <h4>${recipe.titulo}</h4>
+                    <h4>${recipe.title}</h4>
                     <div class="saved-meta">
-                        <span><i class="fa-solid fa-clock"></i> ${recipe.tempo_preparo} min</span>
-                        <span><i class="fa-solid fa-fire"></i> ${recipe.calorias} Kcal</span>
+                        <span><i class="fa-solid fa-clock"></i> ${recipe.prep_time} min</span>
+                        <span><i class="fa-solid fa-fire"></i> ${recipe.calories} Kcal</span>
                     </div>
                 </div>
-                <button class="btn-delete-saved" data-title="${recipe.titulo}">
+                <button class="btn-delete-saved" data-title="${recipe.title}">
                     <i class="fa-solid fa-trash"></i>
                 </button>
             `;
@@ -628,7 +629,7 @@ document.addEventListener('DOMContentLoaded', () => {
             div.querySelector('.btn-delete-saved').addEventListener('click', (e) => {
                 e.stopPropagation();
                 const title = e.currentTarget.getAttribute('data-title');
-                if (confirm(`Deseja excluir "${title}" das receitas salvas?`)) {
+                if (confirm(`Do you want to delete "${title}" from saved recipes?`)) {
                     deleteRecipe(title);
                 }
             });
@@ -645,7 +646,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const selectLevel = document.getElementById('select-level');
 
     function loadProfileSettings() {
-        const settings = JSON.parse(localStorage.getItem('fit_em_casa_profile')) || {
+        const settings = JSON.parse(localStorage.getItem('fit_in_home_profile')) || {
             goal: 'emagrecimento',
             diet: 'nenhuma',
             level: 'iniciante'
@@ -661,7 +662,7 @@ document.addEventListener('DOMContentLoaded', () => {
             diet: selectDiet.value,
             level: selectLevel.value
         };
-        localStorage.setItem('fit_em_casa_profile', JSON.stringify(settings));
+        localStorage.setItem('fit_in_home_profile', JSON.stringify(settings));
     }
 
     selectGoal.addEventListener('change', saveProfileSettings);
@@ -674,7 +675,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let waterState = {
         date: new Date().toDateString(),
         consumed: 0,
-        goal: 2000,
+        goal: 70, // default target 70 oz
         gender: 'male',
         skin: 'branco',
         color: 'blue'
@@ -696,7 +697,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     function loadWaterState() {
-        const saved = JSON.parse(localStorage.getItem('fit_em_casa_water'));
+        const saved = JSON.parse(localStorage.getItem('fit_in_home_water'));
         const today = new Date().toDateString();
         if (saved) {
             if (saved.date === today) {
@@ -716,16 +717,16 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function saveWaterState() {
-        localStorage.setItem('fit_em_casa_water', JSON.stringify(waterState));
+        localStorage.setItem('fit_in_home_water', JSON.stringify(waterState));
 
         // Save current daily percentage to history
         const now = new Date();
         const key = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
         const percent = Math.min(100, Math.round((waterState.consumed / waterState.goal) * 100));
 
-        const history = JSON.parse(localStorage.getItem('fit_em_casa_water_history')) || {};
+        const history = JSON.parse(localStorage.getItem('fit_in_home_water_history')) || {};
         history[key] = percent;
-        localStorage.setItem('fit_em_casa_water_history', JSON.stringify(history));
+        localStorage.setItem('fit_in_home_water_history', JSON.stringify(history));
     }
 
     function renderAvatar() {
@@ -780,14 +781,14 @@ document.addEventListener('DOMContentLoaded', () => {
         const currentYear = now.getFullYear();
         const currentMonth = now.getMonth();
 
-        const monthsPt = [
-            'Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho',
-            'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'
+        const monthsEn = [
+            'January', 'February', 'March', 'April', 'May', 'June',
+            'July', 'August', 'September', 'October', 'November', 'December'
         ];
 
         const lbl = document.getElementById('calendar-month-year');
         if (lbl) {
-            lbl.textContent = `${monthsPt[currentMonth]} ${currentYear}`;
+            lbl.textContent = `${monthsEn[currentMonth]} ${currentYear}`;
         }
 
         const grid = document.getElementById('water-calendar-grid');
@@ -805,7 +806,7 @@ document.addEventListener('DOMContentLoaded', () => {
             grid.appendChild(emptyCell);
         }
 
-        const history = JSON.parse(localStorage.getItem('fit_em_casa_water_history')) || {};
+        const history = JSON.parse(localStorage.getItem('fit_in_home_water_history')) || {};
         const todayKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
 
         for (let day = 1; day <= daysInMonth; day++) {
@@ -832,7 +833,7 @@ document.addEventListener('DOMContentLoaded', () => {
             } else {
                 // Today or past days
                 const pct = history[dateKey] !== undefined ? history[dateKey] : 0;
-                dayCell.setAttribute('title', `${day} de ${monthsPt[currentMonth]}: ${pct}% hidratado`);
+                dayCell.setAttribute('title', `${monthsEn[currentMonth]} ${day}: ${pct}% hydrated`);
                 dayCell.style.cursor = 'pointer';
 
                 if (pct >= 100) {
@@ -865,8 +866,8 @@ document.addEventListener('DOMContentLoaded', () => {
             const percent = Math.min(100, Math.max(0, (waterState.consumed / waterState.goal) * 100));
             const remaining = Math.max(0, waterState.goal - waterState.consumed);
 
-            progressLbl.innerHTML = `${waterState.consumed} <span style="font-size: 0.5em; color: var(--text-muted); font-weight: normal;">/ ${waterState.goal} ml</span>`;
-            remainingLbl.textContent = remaining > 0 ? `Faltam ${remaining} ml` : 'Meta de hoje batida! 🎉';
+            progressLbl.innerHTML = `${waterState.consumed} <span style="font-size: 0.5em; color: var(--text-muted); font-weight: normal;">/ ${waterState.goal} oz</span>`;
+            remainingLbl.textContent = remaining > 0 ? `${remaining} oz remaining` : "Goal reached! 🎉";
             percentLbl.textContent = `${Math.round(percent)}%`;
             fillBar.style.width = `${percent}%`;
         }
@@ -949,7 +950,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const btnResetWater = document.getElementById('btn-reset-water');
     if (btnResetWater) {
         btnResetWater.addEventListener('click', () => {
-            if (confirm('Deseja realmente zerar o consumo de água de hoje?')) {
+            if (confirm("Are you sure you want to reset today's water intake?")) {
                 waterState.consumed = 0;
                 saveWaterState();
                 initWaterScreen();
@@ -968,16 +969,16 @@ document.addEventListener('DOMContentLoaded', () => {
                 const height = parseFloat(heightInput.value);
 
                 if (!weight || weight <= 0) {
-                    alert('Por favor, infoame um peso válido.');
+                    alert('Please enter a valid weight.');
                     return;
                 }
 
-                // Standard dietician formula: weight * 35 ml
-                const idealGoal = Math.round(weight * 35);
+                // Standard US dietitian formula: weight (lbs) / 2 = ideal oz!
+                const idealGoal = Math.round(weight / 2);
                 waterState.goal = idealGoal;
                 saveWaterState();
                 initWaterScreen();
-                alert(`Cálculo Concluído!\nSua meta ideal diária de água foi definida para: ${idealGoal} ml.`);
+                alert(`Calculation Completed!\nYour ideal daily water target was set to: ${idealGoal} oz.`);
                 
                 weightInput.value = '';
                 heightInput.value = '';

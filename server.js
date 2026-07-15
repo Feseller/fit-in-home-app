@@ -20,13 +20,13 @@ function loadLocalUsers() {
         if (!fs.existsSync(JSON_DB_PATH)) {
             // Write initial database with the developer master credentials
             fs.writeFileSync(JSON_DB_PATH, JSON.stringify([
-                { email: "casal@fitemcasa.com", password: "fitemcasa", createdAt: new Date() }
+                { email: "couple@fitinhome.com", password: "fitinhome", createdAt: new Date() }
             ], null, 2), 'utf8');
         }
         const data = fs.readFileSync(JSON_DB_PATH, 'utf8');
         return JSON.parse(data);
     } catch (err) {
-        console.error("Erro ao ler users.json local:", err);
+        console.error("Error reading local users.json:", err);
         return [];
     }
 }
@@ -36,7 +36,7 @@ function saveLocalUsers(users) {
     try {
         fs.writeFileSync(JSON_DB_PATH, JSON.stringify(users, null, 2), 'utf8');
     } catch (err) {
-        console.error("Erro ao gravar users.json local:", err);
+        console.error("Error saving local users.json:", err);
     }
 }
 
@@ -51,16 +51,16 @@ if (mongoUri) {
             dbClient = client;
             const db = client.db();
             usersCollection = db.collection('users');
-            console.log("✓ Conectado ao MongoDB com sucesso.");
+            console.log("✓ Connected to MongoDB successfully.");
             // Ensure unique index on email
             usersCollection.createIndex({ email: 1 }, { unique: 1 })
-                .catch(err => console.error("Erro ao criar índice no MongoDB:", err));
+                .catch(err => console.error("Error creating MongoDB index:", err));
         })
         .catch(err => {
-            console.error("⚠️ Falha inicial ao conectar ao MongoDB. Usando banco de dados local fallback (users.json).", err);
+            console.error("⚠️ MongoDB connection failed. Using fallback local file database (users.json).", err);
         });
 } else {
-    console.log("💡 MONGODB_URI não fornecida. Usando banco de dados local fallback (users.json).");
+    console.log("💡 MONGODB_URI not provided. Using fallback local file database (users.json).");
     loadLocalUsers(); // Initialize the local file
 }
 
@@ -69,8 +69,8 @@ async function findUserByEmail(email) {
     const searchEmail = email.toLowerCase().trim();
     
     // Always support master user
-    if (searchEmail === 'casal@fitemcasa.com') {
-        return { email: 'casal@fitemcasa.com', password: 'fitemcasa' };
+    if (searchEmail === 'couple@fitinhome.com') {
+        return { email: 'couple@fitinhome.com', password: 'fitinhome' };
     }
 
     if (usersCollection) {
@@ -81,7 +81,7 @@ async function findUserByEmail(email) {
             );
             return await Promise.race([dbPromise, timeoutPromise]);
         } catch (dbErr) {
-            console.error("⚠️ Erro ao buscar no MongoDB. Usando busca local fallback...", dbErr);
+            console.error("⚠️ MongoDB search error. Using fallback local search...", dbErr);
         }
     }
     
@@ -111,10 +111,10 @@ async function saveUser(email, password, plan = 'annual') {
                 setTimeout(() => reject(new Error('MongoDB updateOne timeout')), 4000)
             );
             await Promise.race([dbPromise, timeoutPromise]);
-            console.log(`[DB] Usuário ${newEmail} salvo com sucesso no MongoDB.`);
+            console.log(`[DB] User ${newEmail} successfully saved to MongoDB.`);
             return;
         } catch (dbErr) {
-            console.error("⚠️ Erro ao salvar no MongoDB. Salvando localmente como fallback...", dbErr);
+            console.error("⚠️ Error saving to MongoDB. Saving locally as fallback...", dbErr);
         }
     }
     
@@ -126,7 +126,7 @@ async function saveUser(email, password, plan = 'annual') {
         users.push(newUser);
     }
     saveLocalUsers(users);
-    console.log(`[DB] Usuário ${newEmail} salvo localmente no fallback (users.json).`);
+    console.log(`[DB] User ${newEmail} successfully saved locally in fallback (users.json).`);
 }
 
 // Helper to delete/disable a user
@@ -139,17 +139,17 @@ async function deleteUserByEmail(email) {
                 setTimeout(() => reject(new Error('MongoDB deleteOne timeout')), 4000)
             );
             await Promise.race([dbPromise, timeoutPromise]);
-            console.log(`[DB] Usuário ${searchEmail} deletado com sucesso do MongoDB.`);
+            console.log(`[DB] User ${searchEmail} deleted successfully from MongoDB.`);
             return;
         } catch (dbErr) {
-            console.error("⚠️ Erro ao deletar no MongoDB. Deletando localmente como fallback...", dbErr);
+            console.error("⚠️ Error deleting from MongoDB. Deleting locally as fallback...", dbErr);
         }
     }
     
     const users = loadLocalUsers();
     const updated = users.filter(u => u.email !== searchEmail);
     saveLocalUsers(updated);
-    console.log(`[DB] Usuário ${searchEmail} deletado localmente no fallback.`);
+    console.log(`[DB] User ${searchEmail} deleted locally in fallback.`);
 }
 
 // Email Sender Helper (Resend or SMTP Fallback)
@@ -167,40 +167,40 @@ async function sendAccessEmail(email, password, name) {
                     'Content-Type': 'application/json'
                 },
                 body: JSON.stringify({
-                    from: 'Fit em Casa <boasvindas@fitemcasa.shop>',
+                    from: 'Fit in Home <welcome@fitemcasa.shop>',
                     to: email,
-                    subject: '🍳 Seu acesso ao Fit em Casa foi liberado!',
+                    subject: '🍳 Your Fit in Home Access Code is Active!',
                     html: `
-                        <h2>Olá, ${name}!</h2>
-                        <p>Seu pagamento foi confirmado e seu acesso ao gerador de receitas saudável <strong>Fit em Casa</strong> já está ativo.</p>
-                        <p><strong>Dados de Login:</strong></p>
+                        <h2>Hello, ${name}!</h2>
+                        <p>Your payment was confirmed and your access to the smart recipe generator <strong>Fit in Home</strong> is now active.</p>
+                        <p><strong>Login Credentials:</strong></p>
                         <ul>
-                            <li><strong>E-mail:</strong> ${email}</li>
-                            <li><strong>Senha Temporária:</strong> ${password}</li>
+                            <li><strong>Email:</strong> ${email}</li>
+                            <li><strong>Temporary Password:</strong> ${password}</li>
                         </ul>
-                        <p>Você pode acessar o aplicativo de qualquer dispositivo clicando no link abaixo:</p>
-                        <p><a href="https://fit-em-casa-app.onrender.com/" style="padding: 10px 20px; background: #10b981; color: white; text-decoration: none; border-radius: 6px; display: inline-block;">Acessar o Fit em Casa</a></p>
-                        <p><em>Recomendamos que você altere sua senha após o primeiro login.</em></p>
+                        <p>You can access the application from any device by clicking the link below:</p>
+                        <p><a href="https://fit-in-home-app.onrender.com/" style="padding: 10px 20px; background: #10b981; color: white; text-decoration: none; border-radius: 6px; display: inline-block;">Access Fit in Home</a></p>
+                        <p><em>We recommend that you change your password after your first login.</em></p>
                     `
                 }),
                 signal: controller.signal
             });
             const data = await response.json();
-            console.log('[RESEND EMAIL] Resposta do envio:', data);
+            console.log('[RESEND EMAIL] Send email response:', data);
         } catch (err) {
             if (err.name === 'AbortError') {
-                console.error('[RESEND EMAIL] Erro: A requisição ao Resend expirou (timeout de 5s).');
+                console.error('[RESEND EMAIL] Error: Resend API request timed out (5s limit).');
             } else {
-                console.error('[RESEND EMAIL] Erro ao enviar email de acesso:', err);
+                console.error('[RESEND EMAIL] Error sending welcome email:', err);
             }
         } finally {
             clearTimeout(timeoutId);
         }
     } else {
-        console.log(`[EMAIL SEND SIMULATION] Envio de e-mail de acesso para ${email}:
-        Olá ${name}, seus dados de acesso:
-        E-mail: ${email}
-        Senha: ${password}`);
+        console.log(`[EMAIL SEND SIMULATION] Sending welcome email to ${email}:
+        Hello ${name}, here are your credentials:
+        Email: ${email}
+        Password: ${password}`);
     }
 }
 
@@ -217,9 +217,9 @@ let genAI = null;
 
 if (apiKey && !apiKey.includes('xxxxxxxx')) {
     genAI = new GoogleGenerativeAI(apiKey);
-    console.log('✓ Gemini API Key carregada com sucesso.');
+    console.log('✓ Gemini API Key loaded successfully.');
 } else {
-    console.warn('⚠️ AVISO: GEMINI_API_KEY não configurada ou inválida no seu .env. O app funcionará em modo MOCK.');
+    console.warn('⚠️ WARNING: GEMINI_API_KEY is not configured in your .env. Running in MOCK fallback mode.');
 }
 
 // In-memory rate limiting database (keyed by IP address)
@@ -265,27 +265,27 @@ app.get('/api/limit-status', (req, res) => {
     return res.json({ count: userLimit.count, remaining: Math.max(0, 5 - userLimit.count) });
 });
 
-// Endpoint to generate recipe using Gemini 1.5 Flash
+// Endpoint to generate recipe using Gemini 2.5 Flash
 app.post('/api/generate-recipe', async (req, res) => {
     const ip = req.ip || req.headers['x-forwarded-for'] || '127.0.0.1';
     const { ingredients, notes, goal, diet, level } = req.body;
     
     if (!ingredients || !Array.isArray(ingredients) || ingredients.length < 3) {
-        return res.status(400).json({ error: 'Selecione ou adicione pelo menos 3 ingredientes.' });
+        return res.status(400).json({ error: 'Please select or add at least 3 ingredients.' });
     }
     
     // 1. Check daily limit
     const limit = checkAndIncrementLimit(ip);
     if (!limit.allowed) {
         return res.status(429).json({ 
-            error: 'Limite diário excedido.', 
-            message: 'Você atingiu o limite de 100 receitas geradas por dia para demonstração.' 
+            error: 'Daily generation limit reached.', 
+            message: 'You have reached the maximum of 5 recipe generations per day for this demo.' 
         });
     }
 
     // 2. Mode check: If API key is missing, fall back to mock data
     if (!genAI) {
-        console.log(`[MOCK MODE] Gerando receita mockada para o IP: ${ip}`);
+        console.log(`[MOCK MODE] Generating mock recipe for IP: ${ip}`);
         return setTimeout(() => {
             res.json({
                 recipe: getMockRecipe(ingredients),
@@ -296,7 +296,7 @@ app.post('/api/generate-recipe', async (req, res) => {
     }
 
     try {
-        console.log(`[GEMINI API] Gerando receita personalizada com Gemini 2.5 Flash para: ${ip}`);
+        console.log(`[GEMINI API] Generating personalized recipe via Gemini 2.5 Flash for: ${ip}`);
         
         // Define model configuration with schema enforcement
         const model = genAI.getGenerativeModel({
@@ -306,52 +306,52 @@ app.post('/api/generate-recipe', async (req, res) => {
                 responseSchema: {
                     type: 'object',
                     properties: {
-                        titulo: { type: 'string', description: 'Nome criativo e apetitoso da receita' },
-                        tempo_preparo: { type: 'integer', description: 'Tempo total do início ao prato em minutos (máximo 10 minutos)' },
-                        calorias: { type: 'integer', description: 'Estimativa de calorias por porção' },
+                        title: { type: 'string', description: 'Creative and appetizing name of the recipe' },
+                        prep_time: { type: 'integer', description: 'Total prep to plate time in minutes (maximum 10 minutes)' },
+                        calories: { type: 'integer', description: 'Estimated calories per serving' },
                         macros: {
                           type: 'object',
                           properties: {
-                            proteina: { type: 'string', description: 'ex: 24g' },
-                            carboidrato: { type: 'string', description: 'ex: 12g' },
-                            gordura: { type: 'string', description: 'ex: 8g' }
+                            protein: { type: 'string', description: 'ex: 24g' },
+                            carbohydrates: { type: 'string', description: 'ex: 12g' },
+                            fat: { type: 'string', description: 'ex: 8g' }
                           },
-                          required: ['proteina', 'carboidrato', 'gordura']
+                          required: ['protein', 'carbohydrates', 'fat']
                         },
-                        ingredientes_utilizados: {
+                        used_ingredients: {
                           type: 'array',
                           items: { type: 'string' },
-                          description: 'Lista com quantidades estimadas dos ingredientes selecionados usados'
+                          description: 'List with estimated quantities of the selected ingredients used'
                         },
-                        modo_preparo: {
+                        directions: {
                           type: 'array',
                           items: { type: 'string' },
-                          description: 'Passo a passo curto, direto ao ponto e ultra prático'
+                          description: 'Short, straight-to-the-point, and ultra-practical step-by-step directions'
                         }
                     },
-                    required: ['titulo', 'tempo_preparo', 'calorias', 'macros', 'ingredientes_utilizados', 'modo_preparo']
+                    required: ['title', 'prep_time', 'calories', 'macros', 'used_ingredients', 'directions']
                 }
             }
         });
 
-        const systemPrompt = `Você é o chef e nutricionista do aplicativo "Fit em Casa".
-Crie uma receita saudável, nutritiva e muito saborosa para um casal.
+        const systemPrompt = `You are the expert chef and nutritionist of the "Fit in Home" app.
+Create a healthy, nutritious, and extremely delicious recipe for a couple.
 
-REGRAS CRÍTICAS DE DIETA E PREPARO:
-1. Use APENAS os seguintes ingredientes principais fornecidos pelo usuário: ${ingredients.join(', ')}.
-2. Você pode assumir condimentos e itens básicos de despensa (sal, pimenta, azeite de oliva, alho, água).
-3. O tempo de preparo total NÃO PODE passar de 10 minutos. Deve ser ultra prático.
-4. PERFIL DO USUÁRIO PARA PERSONALIZAÇÃO:
-   - Objetivo: ${goal || 'saude'} (emagrecimento, hipertrofia ou saude). Ajuste os macros (proteína/carboidrato) e a quantidade calórica de acordo com esse objetivo.
-   - Restrição Alimentar: ${diet || 'nenhuma'} (vegetariano, vegano, sem-gluten, sem-lactose ou nenhuma). Se for vegano ou vegetariano, garanta que NENHUM produto animal seja usado na receita, mesmo que selecionado por engano.
-   - Nível na Cozinha: ${level || 'iniciante'} (iniciante, intermediario ou avancado). Ajuste a complexidade das instruções do passo a passo.
-5. Responda estritamente no esquema JSON configurado.`;
+CRITICAL DIET AND COOKING RULES:
+1. ONLY use the following main ingredients provided by the user: ${ingredients.join(', ')}.
+2. You may assume standard pantry items and seasonings are available (salt, black pepper, olive oil, garlic, water).
+3. The total cooking/prep time MUST NOT exceed 10 minutes. It must be ultra-practical.
+4. USER PROFILE FOR PERSONALIZATION:
+   - Goal: ${goal || 'health'} (weight-loss, muscle-gain, or health). Adjust the macros (protein/carbohydrates) and calorie count accordingly.
+   - Diet restriction: ${diet || 'none'} (vegetarian, vegan, gluten-free, lactose-free, or none). If vegetarian or vegan, ensure NO animal products are used in the recipe whatsoever, even if selected by mistake.
+   - Cooking skill level: ${level || 'beginner'} (beginner, intermediate, or advanced). Adjust the complexity of the step-by-step instructions.
+5. Strictly respond in the configured JSON schema (using English keys: title, prep_time, calories, macros, used_ingredients, directions).`;
 
         const prompt = `${systemPrompt}
 
-Ingredientes disponíveis na geladeira: ${ingredients.join(', ')}.
-Observações adicionais do casal: "${notes || 'Nenhuma'}".
-Perfil selecionado - Objetivo: ${goal || 'Manutenção'}, Restrição: ${diet || 'Nenhuma'}, Cozinha: ${level || 'Iniciante'}.`;
+Available ingredients in the fridge: ${ingredients.join(', ')}.
+Additional couple notes: "${notes || 'None'}".
+Selected profile - Goal: ${goal || 'Health'}, Restriction: ${diet || 'None'}, Kitchen skill: ${level || 'Beginner'}.`;
 
         const result = await model.generateContent(prompt);
         const responseText = result.response.text();
@@ -364,10 +364,10 @@ Perfil selecionado - Objetivo: ${goal || 'Manutenção'}, Restrição: ${diet ||
         });
 
     } catch (error) {
-        console.error('Erro na API do Gemini:', error);
+        console.error('Gemini API Error:', error);
         return res.status(500).json({ 
-            error: 'Erro ao gerar a receita.', 
-            message: 'Ocorreu um erro no processamento da inteligência artificial. Tente novamente.' 
+            error: 'Error generating the recipe.', 
+            message: 'An error occurred during AI processing. Please try again.' 
         });
     }
 });
@@ -376,20 +376,20 @@ Perfil selecionado - Objetivo: ${goal || 'Manutenção'}, Restrição: ${diet ||
 function getMockRecipe(ingredients) {
     const list = ingredients.map(i => i.toLowerCase());
     return {
-        titulo: "Mix Proteico Express (Demonstração)",
-        tempo_preparo: 7,
-        calorias: 310,
+        title: "Express Protein Mix (Demo)",
+        prep_time: 7,
+        calories: 310,
         macros: {
-            proteina: "24g",
-            carboidrato: "10g",
-            gordura: "12g"
+            protein: "24g",
+            carbohydrates: "10g",
+            fat: "12g"
         },
-        ingredientes_utilizados: list.map(i => `1 porção de ${i}`),
-        modo_preparo: [
-            "Aqueça uma frigideira com um fio de azeite básico.",
-            "Misture os ingredientes que você selecionou e adicione na panela.",
-            "Grelhe em fogo médio-alto por 5 minutos mexendo bem.",
-            "Finalize com uma pitada de sal e pimenta e sirva quente para o casal."
+        used_ingredients: list.map(i => `1 serving of ${i}`),
+        directions: [
+            "Heat a skillet with a drizzle of olive oil.",
+            "Mix your selected ingredients and add them to the pan.",
+            "Sauté over medium-high heat for 5 minutes, stirring well.",
+            "Season with a pinch of salt and pepper, and serve hot for the couple."
         ]
     };
 }
@@ -399,7 +399,7 @@ app.post('/api/auth/login', async (req, res) => {
     const { email, password } = req.body;
     
     if (!email || !password) {
-        return res.status(400).json({ success: false, error: 'Preencha todos os campos.' });
+        return res.status(400).json({ success: false, error: 'Please fill in all fields.' });
     }
 
     try {
@@ -407,11 +407,11 @@ app.post('/api/auth/login', async (req, res) => {
         if (user && user.password === password) {
             return res.json({ success: true, email: user.email });
         } else {
-            return res.status(401).json({ success: false, error: 'E-mail ou senha incorretos.' });
+            return res.status(401).json({ success: false, error: 'Incorrect email or password.' });
         }
     } catch (err) {
-        console.error('Erro ao autenticar usuário:', err);
-        return res.status(500).json({ success: false, error: 'Erro interno no servidor.' });
+        console.error('User authentication error:', err);
+        return res.status(500).json({ success: false, error: 'Internal server error.' });
     }
 });
 
@@ -420,45 +420,45 @@ app.post('/api/auth/change-password', async (req, res) => {
     const { email, currentPassword, newPassword } = req.body;
 
     if (!email || !currentPassword || !newPassword) {
-        return res.status(400).json({ success: false, error: 'Preencha todos os campos.' });
+        return res.status(400).json({ success: false, error: 'Please fill in all fields.' });
     }
 
     try {
         const user = await findUserByEmail(email);
         if (!user || user.password !== currentPassword) {
-            return res.status(401).json({ success: false, error: 'Senha atual incorreta.' });
+            return res.status(401).json({ success: false, error: 'Incorrect current password.' });
         }
 
         // Save updated user password to DB/local
-        await saveUser(email, newPassword, user.plan || 'anual');
-        console.log(`[AUTH] Senha do usuário ${email} alterada com sucesso.`);
-        return res.json({ success: true, message: 'Senha alterada com sucesso.' });
+        await saveUser(email, newPassword, user.plan || 'annual');
+        console.log(`[AUTH] Password for user ${email} successfully changed.`);
+        return res.json({ success: true, message: 'Password updated successfully.' });
     } catch (err) {
-        console.error('Erro ao alterar senha:', err);
-        return res.status(500).json({ success: false, error: 'Erro interno ao alterar senha.' });
+        console.error('Change password error:', err);
+        return res.status(500).json({ success: false, error: 'Internal error changing password.' });
     }
 });
 
 // Kiwify Webhook Endpoint
 app.post('/api/webhook-kiwify', async (req, res) => {
     const payload = req.body;
-    console.log('[KIWIFY WEBHOOK] Recebido payload:', JSON.stringify(payload, null, 2));
+    console.log('[KIWIFY WEBHOOK] Received payload:', JSON.stringify(payload, null, 2));
 
     try {
         const orderStatus = (payload.order_status || payload.status || '').toLowerCase().trim();
         const customer = payload.Customer || payload.customer;
         const subscription = payload.Subscription || payload.subscription;
 
-        console.log('[KIWIFY WEBHOOK] Status resolvido:', orderStatus);
-        console.log('[KIWIFY WEBHOOK] Dados do cliente:', customer ? JSON.stringify(customer) : 'Não fornecido');
+        console.log('[KIWIFY WEBHOOK] Status resolved:', orderStatus);
+        console.log('[KIWIFY WEBHOOK] Customer details:', customer ? JSON.stringify(customer) : 'Not provided');
 
         if (!customer || !customer.email) {
-            console.log('[KIWIFY WEBHOOK] Abortado: Dados do cliente ausentes ou inválidos.');
-            return res.status(400).json({ error: 'Dados do cliente inválidos no payload.' });
+            console.log('[KIWIFY WEBHOOK] Aborted: Customer email missing or invalid.');
+            return res.status(400).json({ error: 'Invalid customer data in payload.' });
         }
 
         const email = customer.email.toLowerCase().trim();
-        const planName = (subscription && subscription.plan && subscription.plan.name) || 'anual';
+        const planName = (subscription && subscription.plan && subscription.plan.name) || 'annual';
 
         const approvedStatuses = ['approved', 'paid', 'completed', 'active'];
 
@@ -472,13 +472,13 @@ app.post('/api/webhook-kiwify', async (req, res) => {
 
             // Save user to DB
             await saveUser(email, password, planName);
-            console.log(`[KIWIFY WEBHOOK] Usuário ${email} criado/atualizado com sucesso com a senha: ${password}`);
+            console.log(`[KIWIFY WEBHOOK] User ${email} created/updated successfully with password: ${password}`);
 
             // Send welcoming email with credentials
-            const clientName = customer.full_name || customer.name || 'Cliente';
+            const clientName = customer.full_name || customer.name || 'Client';
             await sendAccessEmail(email, password, clientName);
 
-            return res.json({ status: 'success', message: 'Usuário cadastrado com sucesso.' });
+            return res.json({ status: 'success', message: 'User registered successfully.' });
         } 
         
         const deleteStatuses = [
@@ -490,22 +490,22 @@ app.post('/api/webhook-kiwify', async (req, res) => {
         if (deleteStatuses.includes(orderStatus) || deleteStatuses.includes(subStatus)) {
             // Remove user access if refunded, canceled or unpaid
             await deleteUserByEmail(email);
-            console.log(`[KIWIFY WEBHOOK] Acesso do usuário ${email} removido devido a cancelamento/atraso: ${orderStatus || subStatus}`);
-            return res.json({ status: 'success', message: 'Acesso do usuário removido.' });
+            console.log(`[KIWIFY WEBHOOK] Removed user ${email} access due to cancellation/overdue: ${orderStatus || subStatus}`);
+            return res.json({ status: 'success', message: 'User access removed.' });
         }
 
-        console.log(`[KIWIFY WEBHOOK] Status '${orderStatus}' ignorado.`);
-        return res.json({ status: 'ignored', message: `Status de pedido '${orderStatus}' ignorado.` });
+        console.log(`[KIWIFY WEBHOOK] Status '${orderStatus}' ignored.`);
+        return res.json({ status: 'ignored', message: `Order status '${orderStatus}' ignored.` });
 
     } catch (err) {
-        console.error('[KIWIFY WEBHOOK] Erro ao processar:', err);
-        return res.status(500).json({ error: 'Erro interno ao processar o webhook.' });
+        console.error('[KIWIFY WEBHOOK] Error processing webhook:', err);
+        return res.status(500).json({ error: 'Internal error processing webhook.' });
     }
 });
 
 app.listen(PORT, () => {
     console.log(`\n==================================================`);
-    console.log(`🚀 Fit em Casa App (Gemini 2.5 Flash) rodando na porta ${PORT}`);
-    console.log(`👉 Acesse localmente: http://localhost:${PORT}`);
+    console.log(`🚀 Fit in Home App (Gemini 2.5 Flash) running on port ${PORT}`);
+    console.log(`👉 Access locally: http://localhost:${PORT}`);
     console.log(`==================================================\n`);
 });

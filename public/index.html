@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta name="theme-color" content="#0a0e0c">
-    <title>Fit em Casa App - Receitas Inteligentes</title>
+    <title>Fit in Home App - Smart Recipes</title>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,29 +29,29 @@
             <div class="login-container glass-premium">
                 <div class="login-logo">
                     <i class="fa-solid fa-leaf login-logo-icon"></i>
-                    <h2>Fit em Casa</h2>
+                    <h2>Fit in Home</h2>
                 </div>
                 
-                <p class="login-tagline">Respire fundo. Vamos cozinhar algo saudável juntos hoje.</p>
+                <p class="login-tagline">Take a deep breath. Let's cook something healthy together today.</p>
                 
                 <form id="login-form">
                     <div class="form-group-login">
-                        <label for="login-email">E-mail</label>
-                        <input type="email" id="login-email" required placeholder="casal@fitemcasa.com" value="casal@fitemcasa.com">
+                        <label for="login-email">Email</label>
+                        <input type="email" id="login-email" required placeholder="couple@fitinhome.com" value="couple@fitinhome.com">
                     </div>
                     <div class="form-group-login">
-                        <label for="login-password">Senha</label>
-                        <input type="password" id="login-password" required placeholder="••••••••" value="fitemcasa">
+                        <label for="login-password">Password</label>
+                        <input type="password" id="login-password" required placeholder="••••••••" value="fitinhome">
                     </div>
                     <div class="login-error-message d-none" id="login-error">
-                        <i class="fa-solid fa-circle-exclamation"></i> E-mail ou senha incorretos.
+                        <i class="fa-solid fa-circle-exclamation"></i> Incorrect email or password.
                     </div>
                     <button type="submit" class="btn btn-login-submit" id="btn-login-submit">
-                        Entrar no App
+                        Sign In
                     </button>
                 </form>
                 <div class="login-footer">
-                    <span>Acesso individual por assinatura</span>
+                    <span>Individual subscription access</span>
                 </div>
             </div>
         </div>
@@ -60,10 +60,10 @@
         <header class="app-header">
             <div class="logo">
                 <i class="fa-solid fa-fire-flame-curved logo-icon"></i>
-                <span>Fit em Casa</span>
+                <span>Fit in Home</span>
             </div>
             <div class="api-status-badge" id="api-status">
-                <span class="status-dot"></span> <span id="status-text">Conectando...</span>
+                <span class="status-dot"></span> <span id="status-text">Connecting...</span>
             </div>
         </header>
 
@@ -73,14 +73,14 @@
             <!-- Screen 1: Generator (Home) -->
             <section class="app-screen active" id="screen-home">
                 <div class="screen-header">
-                    <h2>O que tem na geladeira?</h2>
-                    <p>Selecione pelo menos 3 ingredientes para a IA cozinhar.</p>
+                    <h2>What's in your fridge?</h2>
+                    <p>Select at least 3 ingredients for the AI to cook.</p>
                 </div>
 
                 <!-- Limit Card -->
                 <div class="limit-status-card" id="limit-card">
                     <div class="limit-info">
-                        <span class="limit-title">Gerações Restantes Hoje</span>
+                        <span class="limit-title">Generations Left Today</span>
                         <strong class="limit-val" id="limit-val">5 / 5</strong>
                     </div>
                     <div class="progress-bar-bg">
@@ -92,66 +92,66 @@
                 <div class="ingredients-selector-box">
                     <!-- Custom Ingredient Input Form -->
                     <div class="custom-ingredient-box">
-                        <input type="text" id="custom-ingredient-input" placeholder="Tem algo a mais? ex: Brócolis, Banana...">
+                        <input type="text" id="custom-ingredient-input" placeholder="Have anything else? E.g., Broccoli, Banana...">
                         <button type="button" id="btn-add-custom-ingredient" class="btn-add-custom"><i class="fa-solid fa-plus"></i></button>
                     </div>
                     <div class="ingredients-grid">
-                        <div class="ingredient-card" data-name="peito de frango">
+                        <div class="ingredient-card" data-name="chicken breast">
                             <div class="card-emoji"><i class="fa-solid fa-drumstick-bite"></i></div>
-                            <span>Frango</span>
+                            <span>Chicken</span>
                         </div>
-                        <div class="ingredient-card" data-name="ovo">
+                        <div class="ingredient-card" data-name="egg">
                             <div class="card-emoji"><i class="fa-solid fa-egg"></i></div>
-                            <span>Ovo</span>
+                            <span>Egg</span>
                         </div>
-                        <div class="ingredient-card" data-name="queijo magro">
+                        <div class="ingredient-card" data-name="low-fat cheese">
                             <div class="card-emoji"><i class="fa-solid fa-cheese"></i></div>
-                            <span>Queijo</span>
+                            <span>Cheese</span>
                         </div>
-                        <div class="ingredient-card" data-name="tomate">
+                        <div class="ingredient-card" data-name="tomato">
                             <div class="card-emoji"><i class="fa-solid fa-seedling"></i></div>
-                            <span>Tomate</span>
+                            <span>Tomato</span>
                         </div>
-                        <div class="ingredient-card" data-name="espinafre">
+                        <div class="ingredient-card" data-name="spinach">
                             <div class="card-emoji"><i class="fa-solid fa-leaf"></i></div>
-                            <span>Espinafre</span>
+                            <span>Spinach</span>
                         </div>
-                        <div class="ingredient-card" data-name="abobrinha">
+                        <div class="ingredient-card" data-name="zucchini">
                             <div class="card-emoji"><i class="fa-solid fa-seedling"></i></div>
-                            <span>Abobrinha</span>
+                            <span>Zucchini</span>
                         </div>
-                        <div class="ingredient-card" data-name="aveia">
+                        <div class="ingredient-card" data-name="oats">
                             <div class="card-emoji"><i class="fa-solid fa-wheat-awn"></i></div>
-                            <span>Aveia</span>
+                            <span>Oats</span>
                         </div>
-                        <div class="ingredient-card" data-name="carne moída">
+                        <div class="ingredient-card" data-name="ground beef">
                             <div class="card-emoji"><i class="fa-solid fa-bowl-food"></i></div>
-                            <span>Carne</span>
+                            <span>Beef</span>
                         </div>
                     </div>
                 </div>
 
                 <!-- Custom Input Area -->
                 <div class="custom-input-box">
-                    <label for="custom-notes">Restrição ou preferência (opcional):</label>
-                    <input type="text" id="custom-notes" placeholder="Ex: sem cebola, low carb, prato doce...">
+                    <label for="custom-notes">Restriction or preference (optional):</label>
+                    <input type="text" id="custom-notes" placeholder="E.g., no onion, low carb, sweet dish...">
                 </div>
 
                 <!-- Action Button -->
                 <button class="btn btn-primary btn-app-action" id="btn-generate" disabled>
-                    <i class="fa-solid fa-bolt"></i> Criar Receita Inteligente
+                    <i class="fa-solid fa-bolt"></i> Generate Smart Recipe
                 </button>
             </section>
 
             <!-- Screen 2: Recipe Display (Shown dynamically) -->
             <section class="app-screen d-none" id="screen-recipe-details">
                 <div class="back-nav" id="btn-back-to-home">
-                    <i class="fa-solid fa-arrow-left"></i> Voltar para a Geladeira
+                    <i class="fa-solid fa-arrow-left"></i> Back to Fridge
                 </div>
 
                 <div class="recipe-full-card glass-premium">
-                    <span class="recipe-badge-tag"><i class="fa-solid fa-wand-magic-sparkles"></i> Gerado com Gemini 2.5 Flash</span>
-                    <h2 id="r-title">Crepioca Proteica</h2>
+                    <span class="recipe-badge-tag"><i class="fa-solid fa-wand-magic-sparkles"></i> Generated via Gemini 2.5 Flash</span>
+                    <h2 id="r-title">Oat & Egg Pancake</h2>
                     
                     <div class="recipe-stats-row">
                         <span><i class="fa-solid fa-clock"></i> <span id="r-time">8</span> min</span>
@@ -161,22 +161,22 @@
                     <!-- Highlighted Calorie Banner -->
                     <div class="recipe-calories-banner">
                         <i class="fa-solid fa-fire"></i>
-                        <span>Conteúdo energético estimado: <strong id="r-kcal-highlight">320</strong> Kcal por porção.</span>
+                        <span>Estimated calories per serving: <strong id="r-kcal-highlight">320</strong> Kcal.</span>
                     </div>
 
                     <!-- Macros Display -->
                     <div class="macros-grid">
                         <div class="macro-item">
                             <span class="macro-val" id="macro-prot">24g</span>
-                            <span class="macro-lbl">Proteína</span>
+                            <span class="macro-lbl">Protein</span>
                         </div>
                         <div class="macro-item">
                             <span class="macro-val" id="macro-carb">12g</span>
-                            <span class="macro-lbl">Carbo</span>
+                            <span class="macro-lbl">Carbs</span>
                         </div>
                         <div class="macro-item">
                             <span class="macro-val" id="macro-fat">8g</span>
-                            <span class="macro-lbl">Gordura</span>
+                            <span class="macro-lbl">Fat</span>
                         </div>
                     </div>
 
@@ -184,17 +184,17 @@
                     <div class="timer-widget">
                         <div class="timer-circle">
                             <span class="timer-time" id="timer-display">08:00</span>
-                            <span class="timer-label">Cronômetro Cozinha</span>
+                            <span class="timer-label">Kitchen Timer</span>
                         </div>
                         <div class="timer-controls">
-                            <button class="btn-timer-ctrl" id="btn-timer-toggle"><i class="fa-solid fa-play"></i> Iniciar</button>
+                            <button class="btn-timer-ctrl" id="btn-timer-toggle"><i class="fa-solid fa-play"></i> Start</button>
                             <button class="btn-timer-ctrl btn-timer-reset" id="btn-timer-reset"><i class="fa-solid fa-rotate-left"></i></button>
                         </div>
                     </div>
 
                     <!-- Ingredients List -->
                     <div class="recipe-section">
-                        <h3>Ingredientes:</h3>
+                        <h3>Ingredients:</h3>
                         <ul class="recipe-ingredients-list" id="r-ingredients">
                             <!-- Filled dynamically -->
                         </ul>
@@ -202,7 +202,7 @@
 
                     <!-- Steps List -->
                     <div class="recipe-section">
-                        <h3>Modo de Preparo:</h3>
+                        <h3>Directions:</h3>
                         <ol class="recipe-steps-list" id="r-steps">
                             <!-- Filled dynamically -->
                         </ol>
@@ -211,7 +211,7 @@
                     <!-- Action buttons -->
                     <div class="recipe-card-actions">
                         <button class="btn btn-secondary w-100" id="btn-save-recipe">
-                            <i class="fa-solid fa-bookmark"></i> Salvar esta Receita
+                            <i class="fa-solid fa-bookmark"></i> Save this Recipe
                         </button>
                     </div>
                 </div>
@@ -220,16 +220,16 @@
             <!-- Screen 3: Saved Recipes (Favorites) -->
             <section class="app-screen d-none" id="screen-saved">
                 <div class="screen-header">
-                    <h2>Suas Receitas</h2>
-                    <p>Suas combinações favoritas salvas offline no seu celular.</p>
+                    <h2>Your Saved Recipes</h2>
+                    <p>Your favorite recipe combinations saved offline on your phone.</p>
                 </div>
 
                 <div class="saved-recipes-list" id="saved-recipes-list">
                     <!-- Dynamic saved list -->
                     <div class="empty-state-box" id="saved-empty-state">
                         <i class="fa-solid fa-bookmark display-icon"></i>
-                        <h4>Nenhuma receita salva</h4>
-                        <p>As receitas que você salvar aparecerão listadas aqui para acessar a qualquer hora.</p>
+                        <h4>No saved recipes yet</h4>
+                        <p>Recipes you save will appear here for you to access anytime.</p>
                     </div>
                 </div>
             </section>
@@ -237,8 +237,8 @@
             <!-- Screen 4: Profile & Info -->
             <section class="app-screen d-none" id="screen-profile">
                 <div class="screen-header">
-                    <h2>Sua Assinatura</h2>
-                    <p>Gerenciamento da conta do casal.</p>
+                    <h2>Your Membership</h2>
+                    <p>Manage your couple's account settings.</p>
                 </div>
 
                 <div class="profile-card glass-premium">
@@ -251,39 +251,39 @@
                             <i class="fa-solid fa-camera"></i>
                         </div>
                     </div>
-                    <h3>Perfil do Casal</h3>
-                    <p class="user-email">contato@casal.com</p>
-                    <span class="user-status-tag">PLANO ANUAL ATIVO</span>
+                    <h3>Couple Profile</h3>
+                    <p class="user-email">couple@fitinhome.com</p>
+                    <span class="user-status-tag">ANNUAL PLAN ACTIVE</span>
                 </div>
 
                 <!-- Custom Profile Form -->
                 <div class="profile-settings-box">
                     <div class="form-group-app">
-                        <label for="select-goal"><i class="fa-solid fa-bullseye"></i> Objetivo do Casal</label>
+                        <label for="select-goal"><i class="fa-solid fa-bullseye"></i> Couple's Goal</label>
                         <select id="select-goal" class="app-select">
-                            <option value="emagrecimento">📉 Emagrecimento / Déficit Calórico</option>
-                            <option value="hipertrofia">💪 Ganho de Massa / Hipertrofia</option>
-                            <option value="saude">⚖️ Saudável / Manutenção</option>
+                            <option value="emagrecimento">📉 Weight Loss / Calorie Deficit</option>
+                            <option value="hipertrofia">💪 Muscle Gain / Hypertrophy</option>
+                            <option value="saude">⚖️ Healthy Eating / Maintenance</option>
                         </select>
                     </div>
 
                     <div class="form-group-app">
-                        <label for="select-diet"><i class="fa-solid fa-seedling"></i> Estilo de Dieta</label>
+                        <label for="select-diet"><i class="fa-solid fa-seedling"></i> Diet Style</label>
                         <select id="select-diet" class="app-select">
-                            <option value="nenhuma">🥩 Sem Restrições (Onívora)</option>
-                            <option value="vegetariano">🥚 Vegetariana</option>
-                            <option value="vegano">🌿 Vegana</option>
-                            <option value="sem-gluten">🌾 Sem Glúten</option>
-                            <option value="sem-lactose">🥛 Sem Lactose</option>
+                            <option value="nenhuma">🥩 No Restrictions (Omnivore)</option>
+                            <option value="vegetariano">🥚 Vegetarian</option>
+                            <option value="vegano">🌿 Vegan</option>
+                            <option value="sem-gluten">🌾 Gluten-Free</option>
+                            <option value="sem-lactose">🥛 Lactose-Free</option>
                         </select>
                     </div>
 
                     <div class="form-group-app">
-                        <label for="select-level"><i class="fa-solid fa-kitchen-set"></i> Habilidade na Cozinha</label>
+                        <label for="select-level"><i class="fa-solid fa-kitchen-set"></i> Cooking Skill</label>
                         <select id="select-level" class="app-select">
-                            <option value="iniciante">🍳 Iniciante (Pratos simples)</option>
-                            <option value="intermediario">🥘 Intermediário</option>
-                            <option value="avancado">🧑‍🍳 Avançado (Gourmet)</option>
+                            <option value="iniciante">🍳 Beginner (Simple dishes)</option>
+                            <option value="intermediario">🥘 Intermediate</option>
+                            <option value="avancado">🧑‍🍳 Advanced (Gourmet)</option>
                         </select>
                     </div>
                 </div>
@@ -292,33 +292,33 @@
                     <div class="settings-item">
                         <div class="item-left">
                             <i class="fa-solid fa-wallet"></i>
-                            <span>Economia Estimada</span>
+                            <span>Estimated Savings</span>
                         </div>
-                        <strong class="text-success">~R$ 480,00</strong>
+                        <strong class="text-success">~$120.00</strong>
                     </div>
                     <div class="settings-item">
                         <div class="item-left">
                             <i class="fa-solid fa-shield-halved"></i>
-                            <span>Privacidade Local-First</span>
+                            <span>Local-First Privacy</span>
                         </div>
-                        <span class="text-muted">Ativa</span>
+                        <span class="text-muted">Active</span>
                     </div>
                 </div>
                 
                 <!-- Change Password Form -->
                 <div class="profile-settings-box" style="margin-top: 20px;">
-                    <h4 style="margin-bottom: 12px; font-size: 1.1em; color: var(--text-primary);"><i class="fa-solid fa-key" style="color: var(--primary-color);"></i> Alterar Senha</h4>
+                    <h4 style="margin-bottom: 12px; font-size: 1.1em; color: var(--text-primary);"><i class="fa-solid fa-key" style="color: var(--primary-color);"></i> Change Password</h4>
                     <form id="form-change-password">
                         <div class="form-group-app" style="margin-bottom: 10px;">
-                            <label for="change-current-password" style="font-size: 0.85em; display: block; margin-bottom: 5px;">Senha Atual</label>
-                            <input type="password" id="change-current-password" class="app-input" required placeholder="Digite sua senha atual" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); color: white;">
+                            <label for="change-current-password" style="font-size: 0.85em; display: block; margin-bottom: 5px;">Current Password</label>
+                            <input type="password" id="change-current-password" class="app-input" required placeholder="Enter current password" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); color: white;">
                         </div>
                         <div class="form-group-app" style="margin-bottom: 10px;">
-                            <label for="change-new-password" style="font-size: 0.85em; display: block; margin-bottom: 5px;">Nova Senha</label>
-                            <input type="password" id="change-new-password" class="app-input" required placeholder="Mínimo 6 caracteres" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); color: white;">
+                            <label for="change-new-password" style="font-size: 0.85em; display: block; margin-bottom: 5px;">New Password</label>
+                            <input type="password" id="change-new-password" class="app-input" required placeholder="Minimum 6 characters" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); color: white;">
                         </div>
                         <button type="submit" class="btn" style="width: 100%; margin-top: 5px; padding: 12px; border-radius: 8px; background: var(--primary-gradient); color: white; border: none; font-weight: bold; cursor: pointer;">
-                            Atualizar Senha
+                            Update Password
                         </button>
                         <div id="change-password-message" class="d-none" style="margin-top: 8px; font-size: 0.9em; text-align: center; color: #10b981;"></div>
                         <div id="change-password-error" class="d-none" style="margin-top: 8px; font-size: 0.9em; text-align: center; color: #ef4444;"></div>
@@ -326,15 +326,15 @@
                 </div>
                 
                 <button class="btn btn-outline" id="btn-logout" style="margin-top: 25px; border: 1px solid rgba(239, 68, 68, 0.3); color: #ef4444; background: rgba(239, 68, 68, 0.05); width: 100%;">
-                    <i class="fa-solid fa-right-from-bracket"></i> Sair da Conta
+                    <i class="fa-solid fa-right-from-bracket"></i> Sign Out
                 </button>
             </section>
 
             <!-- Screen 2.5: Water Tracker (Hydration) -->
             <section class="app-screen d-none" id="screen-water">
                 <div class="screen-header">
-                    <h2>Controle de Água</h2>
-                    <p>Mantenha o casal saudável e hidratado todos os dias.</p>
+                    <h2>Water Tracker</h2>
+                    <p>Keep yourselves healthy and hydrated every day.</p>
                 </div>
 
                 <div class="water-container glass-premium" style="padding: 20px; border-radius: 20px; text-align: center; margin-bottom: 30px;">
@@ -344,10 +344,10 @@
                         <!-- Toggle Male / Female -->
                         <div class="gender-toggle" style="display: flex; gap: 10px; margin-bottom: 15px; width: 100%;">
                             <button id="btn-gender-male" class="btn active-toggle" style="flex: 1; padding: 10px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); color: white; cursor: pointer; font-weight: bold; transition: all 0.2s ease;">
-                                <i class="fa-solid fa-mars"></i> Homem
+                                <i class="fa-solid fa-mars"></i> Male
                             </button>
                             <button id="btn-gender-female" class="btn" style="flex: 1; padding: 10px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); color: white; cursor: pointer; font-weight: bold; transition: all 0.2s ease;">
-                                <i class="fa-solid fa-venus"></i> Mulher
+                                <i class="fa-solid fa-venus"></i> Female
                             </button>
                         </div>
 
@@ -355,7 +355,7 @@
                         <div class="customize-options" style="display: flex; flex-direction: column; gap: 10px; width: 100%; margin-bottom: 15px; background: rgba(255,255,255,0.02); padding: 12px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.05);">
                             <!-- Skin tones selection -->
                             <div class="option-row" style="display: flex; align-items: center; justify-content: space-between;">
-                                <span style="font-size: 0.85em; color: var(--text-muted);">Tom de Pele:</span>
+                                <span style="font-size: 0.85em; color: var(--text-muted);">Skin Tone:</span>
                                 <div class="color-picker-row" style="display: flex; gap: 8px;">
                                     <button class="skin-dot active-dot" data-skin="branco" style="width: 20px; height: 20px; border-radius: 50%; background: #fcd3ba; border: 2px solid transparent; cursor: pointer;"></button>
                                     <button class="skin-dot" data-skin="pardo" style="width: 20px; height: 20px; border-radius: 50%; background: #c68642; border: 2px solid transparent; cursor: pointer;"></button>
@@ -366,7 +366,7 @@
                             </div>
                             <!-- Clothes colors selection -->
                             <div class="option-row" style="display: flex; align-items: center; justify-content: space-between;">
-                                <span style="font-size: 0.85em; color: var(--text-muted);">Roupas Fitness:</span>
+                                <span style="font-size: 0.85em; color: var(--text-muted);">Fitness Clothes:</span>
                                 <div class="color-picker-row" style="display: flex; gap: 8px;">
                                     <button class="clothes-dot active-dot" data-color="blue" style="width: 20px; height: 20px; border-radius: 50%; background: #38bdf8; border: 2px solid transparent; cursor: pointer;"></button>
                                     <button class="clothes-dot" data-color="green" style="width: 20px; height: 20px; border-radius: 50%; background: #a3e635; border: 2px solid transparent; cursor: pointer;"></button>
@@ -392,31 +392,31 @@
 
                     <!-- Water Calculator -->
                     <div class="water-calculator-box" style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); padding: 15px; border-radius: 15px; margin-bottom: 20px; text-align: left;">
-                        <h4 style="margin-bottom: 10px; font-size: 0.95em; color: var(--text-primary);"><i class="fa-solid fa-calculator" style="color: #38bdf8;"></i> Calcular Água Diária Ideal</h4>
+                        <h4 style="margin-bottom: 10px; font-size: 0.95em; color: var(--text-primary);"><i class="fa-solid fa-calculator" style="color: #38bdf8;"></i> Calculate Daily Water Intake</h4>
                         <div class="calc-inputs" style="display: flex; gap: 10px;">
                             <div style="flex: 1;">
-                                <label style="font-size: 0.75em; color: var(--text-muted); display: block; margin-bottom: 4px;">Peso (kg)</label>
-                                <input type="number" id="water-weight-input" class="app-input" style="width: 100%; padding: 8px; border-radius: 8px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: white;" placeholder="ex: 70">
+                                <label style="font-size: 0.75em; color: var(--text-muted); display: block; margin-bottom: 4px;">Weight (lbs)</label>
+                                <input type="number" id="water-weight-input" class="app-input" style="width: 100%; padding: 8px; border-radius: 8px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: white;" placeholder="e.g., 150">
                             </div>
                             <div style="flex: 1;">
-                                <label style="font-size: 0.75em; color: var(--text-muted); display: block; margin-bottom: 4px;">Altura (cm)</label>
-                                <input type="number" id="water-height-input" class="app-input" style="width: 100%; padding: 8px; border-radius: 8px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: white;" placeholder="ex: 175">
+                                <label style="font-size: 0.75em; color: var(--text-muted); display: block; margin-bottom: 4px;">Height (inches)</label>
+                                <input type="number" id="water-height-input" class="app-input" style="width: 100%; padding: 8px; border-radius: 8px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: white;" placeholder="e.g., 68">
                             </div>
                         </div>
                         <button id="btn-calc-water" class="btn" style="width: 100%; margin-top: 12px; padding: 10px; border-radius: 8px; background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-weight: bold; cursor: pointer; font-size: 0.9em; transition: all 0.2s;">
-                            Calcular Ideal
+                            Calculate Ideal
                         </button>
                     </div>
 
                     <!-- Water Hydration Stats Display -->
                     <div class="water-progress-box" style="margin-bottom: 20px; text-align: left;">
                         <div style="display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 0.9em;">
-                            <span style="color: var(--text-muted);">Consumo diário</span>
+                            <span style="color: var(--text-muted);">Daily intake</span>
                             <span id="water-percent-lbl" style="font-weight: bold; color: #38bdf8;">0%</span>
                         </div>
                         <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px;">
-                            <span style="font-size: 1.8em; font-weight: bold;" id="water-progress-lbl">0 <span style="font-size: 0.5em; color: var(--text-muted); font-weight: normal;">/ 2000 ml</span></span>
-                            <span style="font-size: 0.85em; color: var(--text-muted);" id="water-remaining-lbl">Faltam 2000 ml</span>
+                            <span style="font-size: 1.8em; font-weight: bold;" id="water-progress-lbl">0 <span style="font-size: 0.5em; color: var(--text-muted); font-weight: normal;">/ 70 oz</span></span>
+                            <span style="font-size: 0.85em; color: var(--text-muted);" id="water-remaining-lbl">70 oz left</span>
                         </div>
                         
                         <!-- Water Progress Bar -->
@@ -428,40 +428,40 @@
                     <!-- Fast Log Buttons -->
                     <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 15px;">
                         <div style="display: flex; gap: 10px;">
-                            <button class="btn-log-water" data-amount="250" style="flex: 1; padding: 12px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); color: white; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px;">
+                            <button class="btn-log-water" data-amount="8" style="flex: 1; padding: 12px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); color: white; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px;">
                                 <i class="fa-solid fa-glass-water" style="color: #38bdf8; font-size: 1.3em;"></i>
-                                <span style="font-size: 0.85em; font-weight: bold;">+250 ml</span>
-                                <span style="font-size: 0.7em; color: var(--text-muted);">Copo pequeno</span>
+                                <span style="font-size: 0.85em; font-weight: bold;">+8 oz</span>
+                                <span style="font-size: 0.7em; color: var(--text-muted);">Small glass</span>
                             </button>
-                            <button class="btn-log-water" data-amount="500" style="flex: 1; padding: 12px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); color: white; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px;">
+                            <button class="btn-log-water" data-amount="16" style="flex: 1; padding: 12px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); color: white; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px;">
                                 <i class="fa-solid fa-bottle-water" style="color: #38bdf8; font-size: 1.3em;"></i>
-                                <span style="font-size: 0.85em; font-weight: bold;">+500 ml</span>
-                                <span style="font-size: 0.7em; color: var(--text-muted);">Garrafa média</span>
+                                <span style="font-size: 0.85em; font-weight: bold;">+16 oz</span>
+                                <span style="font-size: 0.7em; color: var(--text-muted);">Medium bottle</span>
                             </button>
                         </div>
                         <button id="btn-reset-water" class="btn" style="padding: 12px; font-size: 0.85em; border-radius: 8px; border: 1px solid rgba(239, 68, 68, 0.2); background: rgba(239, 68, 68, 0.05); color: #ef4444; cursor: pointer; font-weight: bold; width: 100%; transition: all 0.2s;">
-                            <i class="fa-solid fa-rotate-left"></i> Zerar Consumo de Hoje
+                            <i class="fa-solid fa-rotate-left"></i> Reset Today's Intake
                         </button>
                     </div>
 
                     <!-- Monthly Tracker Calendar Card -->
                     <div class="water-calendar-card" style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); padding: 18px; border-radius: 18px; margin-top: 20px; text-align: left;">
                         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-                            <h4 style="font-size: 0.95em; color: var(--text-primary); margin: 0;"><i class="fa-solid fa-calendar-days" style="color: #10b981;"></i> Histórico de Hidratação</h4>
-                            <span id="calendar-month-year" style="font-size: 0.85em; color: var(--text-muted); font-weight: bold; text-transform: capitalize;">Julho 2026</span>
+                            <h4 style="font-size: 0.95em; color: var(--text-primary); margin: 0;"><i class="fa-solid fa-calendar-days" style="color: #10b981;"></i> Hydration History</h4>
+                            <span id="calendar-month-year" style="font-size: 0.85em; color: var(--text-muted); font-weight: bold; text-transform: capitalize;">July 2026</span>
                         </div>
                         
                         <!-- Mini Legend -->
                         <div style="display: flex; gap: 10px; font-size: 0.75em; color: var(--text-muted); margin-bottom: 15px; flex-wrap: wrap;">
-                            <span style="display: flex; align-items: center; gap: 4px;"><span style="width: 8px; height: 8px; border-radius: 50%; background: #10b981;"></span> 100% Meta</span>
-                            <span style="display: flex; align-items: center; gap: 4px;"><span style="width: 8px; height: 8px; border-radius: 50%; background: #f59e0b;"></span> Parcial</span>
-                            <span style="display: flex; align-items: center; gap: 4px;"><span style="width: 8px; height: 8px; border-radius: 50%; background: #ef4444;"></span> 0% / Sem registro</span>
-                            <span style="display: flex; align-items: center; gap: 4px;"><span style="width: 8px; height: 8px; border-radius: 2px; border: 1px dashed rgba(255,255,255,0.2);"></span> Futuro</span>
+                            <span style="display: flex; align-items: center; gap: 4px;"><span style="width: 8px; height: 8px; border-radius: 50%; background: #10b981;"></span> 100% Goal</span>
+                            <span style="display: flex; align-items: center; gap: 4px;"><span style="width: 8px; height: 8px; border-radius: 50%; background: #f59e0b;"></span> Partial</span>
+                            <span style="display: flex; align-items: center; gap: 4px;"><span style="width: 8px; height: 8px; border-radius: 50%; background: #ef4444;"></span> 0% / No record</span>
+                            <span style="display: flex; align-items: center; gap: 4px;"><span style="width: 8px; height: 8px; border-radius: 2px; border: 1px dashed rgba(255,255,255,0.2);"></span> Future</span>
                         </div>
 
                         <!-- Calendar Grid Header (Days of week) -->
                         <div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; justify-items: center; font-size: 0.7em; font-weight: bold; color: var(--text-muted); margin-bottom: 8px; width: 100%;">
-                            <span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span>
+                            <span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
                         </div>
 
                         <!-- Calendar Grid Days -->
@@ -477,19 +477,19 @@
         <nav class="app-navbar">
             <button class="nav-btn active" id="nav-btn-home">
                 <i class="fa-solid fa-utensils"></i>
-                <span>Girar</span>
+                <span>Spin</span>
             </button>
             <button class="nav-btn" id="nav-btn-saved">
                 <i class="fa-solid fa-bookmark"></i>
-                <span>Salvas</span>
+                <span>Saved</span>
             </button>
             <button class="nav-btn" id="nav-btn-water">
                 <i class="fa-solid fa-droplet"></i>
-                <span>Água</span>
+                <span>Water</span>
             </button>
             <button class="nav-btn" id="nav-btn-profile">
                 <i class="fa-solid fa-user"></i>
-                <span>Perfil</span>
+                <span>Profile</span>
             </button>
         </nav>
     </div>
@@ -498,8 +498,8 @@
     <div class="app-loader d-none" id="app-loader">
         <div class="loader-content">
             <div class="loader-spinner"></div>
-            <h3>Chef JARVIS está cozinhando...</h3>
-            <p>O Gemini 2.5 Flash está estruturando os ingredientes e calculando os macros exatos da receita.</p>
+            <h3>Chef JARVIS is cooking...</h3>
+            <p>Gemini 2.5 Flash is organizing ingredients and calculating exact recipe macros.</p>
         </div>
     </div>
 

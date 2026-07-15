@@ -1,7 +1,7 @@
 {
-  "name": "fit-em-casa-app",
+  "name": "fit-in-home-app",
   "version": "1.0.0",
-  "description": "Aplicativo de receitas saudáveis inteligentes para casais com gpt-4o-mini",
+  "description": "Smart healthy recipe generator app for couples using Gemini 2.5 Flash",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
