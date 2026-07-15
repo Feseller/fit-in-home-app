@@ -1,0 +1,2325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Losing weight together as a couple without starving or spending more than 5 minutes in the kitchen. Meet the smart recipe app Fit em Casa.">
+    <title>Fit em Casa - Smart Quick-Recipe Generator for Busy Couples</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Plus+Jakarta+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <style>
+/* ==========================================================================
+   DESIGN SYSTEM & CUSTOM PROPERTIES
+   ========================================================================== */
+:root {
+    --bg-dark: #0a0e0c;
+    --bg-card: #111815;
+    --bg-card-hover: #17221d;
+    --primary: #10b981; /* Mint Emerald */
+    --primary-glow: rgba(16, 185, 129, 0.35);
+    --secondary: #f97316; /* Coral Orange */
+    --secondary-hover: #ea580c;
+    --secondary-glow: rgba(249, 115, 22, 0.35);
+    --text-main: #f3f4f6;
+    --text-muted: #9ca3af;
+    --border-color: rgba(255, 255, 255, 0.08);
+    --border-glow: rgba(16, 185, 129, 0.15);
+    
+    --font-title: 'Outfit', sans-serif;
+    --font-body: 'Plus Jakarta Sans', sans-serif;
+    
+    --transition-smooth: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    --shadow-premium: 0 20px 40px -15px rgba(0, 0, 0, 0.5);
+    --shadow-glow: 0 0 30px rgba(16, 185, 129, 0.1);
+}
+
+/* ==========================================================================
+   RESET & GLOBAL STYLES
+   ========================================================================== */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* Typography Utilities */
+h1, h2, h3, h4 {
+    font-family: var(--font-title);
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1.25;
+}
+
+p {
+    color: var(--text-muted);
+}
+
+.highlight {
+    color: var(--primary);
+    background: linear-gradient(120deg, var(--primary-glow) 0%, transparent 100%);
+    padding: 0 8px;
+    border-radius: 4px;
+}
+
+/* Button System */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-family: var(--font-title);
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 14px 28px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    border: none;
+}
+
+.btn-primary {
+    background-color: var(--primary);
+    color: #052e16;
+    box-shadow: 0 4px 20px var(--primary-glow);
+}
+
+.btn-primary:hover {
+    background-color: #34d399;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 24px rgba(16, 185, 129, 0.5);
+}
+
+.btn-secondary {
+    background-color: var(--secondary);
+    color: #ffffff;
+    box-shadow: 0 4px 20px var(--secondary-glow);
+}
+
+.btn-secondary:hover {
+    background-color: var(--secondary-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 24px rgba(249, 115, 22, 0.5);
+}
+
+.btn-outline {
+    background-color: transparent;
+    color: #ffffff;
+    border: 2px solid var(--border-color);
+}
+
+.btn-outline:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+    background: rgba(16, 185, 129, 0.05);
+}
+
+.btn-lg {
+    padding: 18px 36px;
+    font-size: 1.1rem;
+}
+
+.w-100 {
+    width: 100%;
+}
+
+.d-none {
+    display: none !important;
+}
+
+/* Glassmorphism Premium Card base */
+.glass-premium {
+    background: rgba(17, 24, 21, 0.7);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-premium);
+    transition: var(--transition-smooth);
+}
+
+.glass-premium:hover {
+    border-color: var(--primary-glow);
+    box-shadow: 0 30px 60px -15px rgba(0,0,0,0.6), var(--shadow-glow);
+}
+
+/* Animations */
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6);
+    }
+    70% {
+        box-shadow: 0 0 0 15px rgba(16, 185, 129, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+    }
+}
+
+.pulse-animation {
+    animation: pulse 2s infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+}
+
+.animate-float {
+    animation: float 4s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   HEADER / NAVBAR
+   ========================================================================== */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+    background: rgba(10, 14, 12, 0.8);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 80px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    font-family: var(--font-title);
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #ffffff;
+}
+
+.logo-icon {
+    color: var(--primary);
+    filter: drop-shadow(0 0 8px var(--primary-glow));
+}
+
+.nav-links {
+    display: flex;
+    gap: 32px;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-weight: 500;
+    transition: var(--transition-smooth);
+    font-size: 0.95rem;
+}
+
+.nav-link:hover {
+    color: var(--primary);
+}
+
+.nav-btn {
+    padding: 10px 20px;
+    font-size: 0.9rem;
+}
+
+/* ==========================================================================
+   HERO SECTION
+   ========================================================================== */
+.hero-section {
+    position: relative;
+    padding: 180px 0 120px 0;
+    background: radial-gradient(circle at 10% 20%, rgba(16, 185, 129, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 90% 80%, rgba(249, 115, 22, 0.04) 0%, transparent 50%),
+                #070a09;
+    overflow: hidden;
+}
+
+.hero-container {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.hero-content {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.badge {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(16, 185, 129, 0.1);
+    border: 1px solid var(--border-glow);
+    padding: 8px 16px;
+    border-radius: 30px;
+    color: var(--primary);
+    font-family: var(--font-title);
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.hero-title {
+    font-size: 3.5rem;
+    line-height: 1.15;
+    letter-spacing: -1.5px;
+    font-weight: 800;
+}
+
+.hero-description {
+    font-size: 1.2rem;
+    line-height: 1.5;
+    color: var(--text-muted);
+}
+
+.hero-actions {
+    display: flex;
+    gap: 20px;
+    margin-top: 10px;
+}
+
+.hero-trust {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.avatars {
+    display: flex;
+}
+
+.avatars img {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 3px solid var(--bg-dark);
+    margin-left: -12px;
+}
+
+.avatars img:first-child {
+    margin-left: 0;
+}
+
+.trust-text {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+}
+
+.trust-text strong {
+    color: #ffffff;
+}
+
+/* Hero visual side */
+.hero-visual {
+    position: relative;
+    display: flex;
+    justify-content: center;
+}
+
+.image-wrapper {
+    position: relative;
+    border-radius: 32px;
+    padding: 10px;
+    border: 1px solid var(--border-color);
+}
+
+.hero-img {
+    width: 100%;
+    max-width: 400px;
+    border-radius: 24px;
+    display: block;
+    object-fit: cover;
+    box-shadow: var(--shadow-premium);
+}
+
+.floating-card {
+    position: absolute;
+    background: rgba(17, 24, 21, 0.85);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border-color);
+    padding: 16px 20px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    box-shadow: var(--shadow-premium);
+    z-index: 5;
+}
+
+.time-card {
+    top: 40px;
+    left: -40px;
+}
+
+.save-card {
+    bottom: 50px;
+    right: -30px;
+}
+
+.card-icon {
+    font-size: 1.5rem;
+    color: var(--primary);
+    background: rgba(16, 185, 129, 0.1);
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.floating-card h4 {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-bottom: 2px;
+    font-weight: 700;
+}
+
+.floating-card p {
+    font-family: var(--font-title);
+    font-weight: 800;
+    color: #ffffff;
+    font-size: 1.1rem;
+    margin: 0;
+}
+
+/* Wave divider */
+.wave-divider {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    overflow: hidden;
+    line-height: 0;
+    transform: rotate(180deg);
+}
+
+.wave-divider svg {
+    position: relative;
+    display: block;
+    width: calc(100% + 1.3px);
+    height: 60px;
+}
+
+.wave-divider .shape-fill {
+    fill: #0a0e0c;
+}
+
+/* ==========================================================================
+   THE PROBLEM SECTION
+   ========================================================================== */
+.problem-section {
+    padding: 100px 0;
+    background-color: var(--bg-dark);
+}
+
+.section-header {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 60px auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.section-tagline {
+    font-family: var(--font-title);
+    color: var(--primary);
+    font-weight: 800;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    letter-spacing: -0.5px;
+}
+
+.section-desc {
+    font-size: 1.1rem;
+}
+
+.problem-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin-bottom: 60px;
+}
+
+.problem-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    padding: 40px 30px;
+    border-radius: 24px;
+    transition: var(--transition-smooth);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.problem-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(239, 68, 68, 0.2);
+    box-shadow: 0 20px 40px -15px rgba(239, 68, 68, 0.05);
+}
+
+.card-icon-box {
+    width: 60px;
+    height: 60px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+}
+
+.card-icon-box.danger {
+    background: rgba(239, 68, 68, 0.1);
+    color: #ef4444;
+}
+
+.card-icon-box.warning {
+    background: rgba(249, 115, 22, 0.1);
+    color: var(--secondary);
+}
+
+.card-icon-box.info {
+    background: rgba(56, 189, 248, 0.1);
+    color: #38bdf8;
+}
+
+.problem-card h3 {
+    font-size: 1.3rem;
+}
+
+/* Versus Compare Section */
+.versus-container {
+    display: grid;
+    grid-template-columns: 1fr 80px 1fr;
+    align-items: center;
+    background: #0d1411;
+    border: 1px solid var(--border-color);
+    border-radius: 32px;
+    overflow: hidden;
+    margin-top: 80px;
+}
+
+.versus-card {
+    padding: 50px 60px;
+}
+
+.versus-bad {
+    background-color: rgba(239, 68, 68, 0.02);
+}
+
+.versus-good {
+    background-color: rgba(16, 185, 129, 0.02);
+}
+
+.versus-divider {
+    font-family: var(--font-title);
+    font-weight: 800;
+    font-size: 1.5rem;
+    color: #ffffff;
+    background: var(--bg-dark);
+    border: 1px solid var(--border-color);
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    z-index: 2;
+}
+
+.versus-card h4 {
+    font-size: 1.5rem;
+    margin-bottom: 24px;
+    text-transform: uppercase;
+}
+
+.versus-bad h4 {
+    color: #ef4444;
+}
+
+.versus-good h4 {
+    color: var(--primary);
+}
+
+.versus-card ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.versus-card li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 1.05rem;
+    color: var(--text-muted);
+}
+
+.versus-bad i {
+    color: #ef4444;
+}
+
+.versus-good i {
+    color: var(--primary);
+}
+
+/* ==========================================================================
+   INTERACTIVE SIMULATOR SECTION
+   ========================================================================== */
+.simulator-section {
+    padding: 100px 0;
+    background: radial-gradient(circle at 90% 10%, rgba(16, 185, 129, 0.03) 0%, transparent 60%),
+                #070a09;
+}
+
+.simulator-wrapper {
+    padding: 50px;
+    border-radius: 36px;
+}
+
+.simulator-header {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 40px auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.simulator-header h2 {
+    font-size: 2.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.simulator-header h2 i {
+    color: var(--primary);
+}
+
+.simulator-content-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 50px;
+    align-items: start;
+}
+
+.ingredients-selector {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.ingredients-selector h3 {
+    font-size: 1.25rem;
+    color: #ffffff;
+}
+
+.ingredients-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.ingredient-chip {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 14px;
+    border-radius: 14px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-muted);
+    transition: var(--transition-smooth);
+    user-select: none;
+}
+
+.ingredient-chip i {
+    font-size: 1.1rem;
+    opacity: 0.7;
+}
+
+.ingredient-chip:hover {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+}
+
+.ingredient-chip.active {
+    background: rgba(16, 185, 129, 0.12);
+    border-color: var(--primary);
+    color: var(--primary);
+    box-shadow: 0 0 15px rgba(16, 185, 129, 0.15);
+}
+
+.ingredient-chip.active i {
+    opacity: 1;
+}
+
+.selector-hint {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Recipe Display Box style */
+.recipe-display-box {
+    background: rgba(0, 0, 0, 0.25);
+    border: 2px dashed rgba(255, 255, 255, 0.08);
+    border-radius: 24px;
+    height: 480px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    box-sizing: border-box;
+    position: relative;
+    overflow-y: auto;
+}
+
+.display-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 16px;
+    max-width: 320px;
+}
+
+.display-icon {
+    font-size: 3rem;
+    color: var(--text-muted);
+    opacity: 0.5;
+}
+
+.display-state h4 {
+    font-size: 1.3rem;
+    color: #ffffff;
+}
+
+/* Loading Spinner */
+.spinner {
+    width: 50px;
+    height: 50px;
+    border: 4px solid rgba(16, 185, 129, 0.1);
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Success State Detail styling */
+.recipe-card-details {
+    width: 100%;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.recipe-category {
+    font-family: var(--font-title);
+    font-weight: 800;
+    color: var(--secondary);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.recipe-card-details h3 {
+    font-size: 1.8rem;
+    color: #ffffff;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 12px;
+}
+
+.recipe-meta {
+    display: flex;
+    gap: 20px;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.recipe-meta i {
+    color: var(--primary);
+}
+
+.macros-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.macro-badge {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border-color);
+    padding: 10px;
+    border-radius: 10px;
+    font-size: 0.8rem;
+    text-align: center;
+    color: var(--text-muted);
+}
+
+.macro-badge strong {
+    display: block;
+    color: #ffffff;
+    font-size: 1.1rem;
+    font-family: var(--font-title);
+}
+
+.recipe-section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.recipe-section h4 {
+    font-size: 0.95rem;
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.recipe-section ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.recipe-section li {
+    background: rgba(16, 185, 129, 0.08);
+    color: var(--primary);
+    border: 1px solid rgba(16, 185, 129, 0.15);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.recipe-section p {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+}
+
+/* ==========================================================================
+   FEATURES SECTION
+   ========================================================================== */
+.features-section {
+    padding: 120px 0;
+    background-color: var(--bg-dark);
+}
+
+.features-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+}
+
+.features-visual {
+    position: relative;
+    display: flex;
+    justify-content: center;
+}
+
+.ui-mockup-wrapper {
+    position: relative;
+    border-radius: 40px;
+    padding: 12px;
+    background: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.01) 100%);
+    border: 1px solid rgba(255,255,255,0.1);
+    box-shadow: var(--shadow-premium);
+}
+
+.ui-mockup-img {
+    width: 100%;
+    max-width: 440px;
+    border-radius: 30px;
+    display: block;
+}
+
+.features-content {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.features-content .section-title {
+    text-align: center;
+    margin: 0;
+}
+
+.feature-item {
+    display: flex;
+    gap: 20px;
+    align-items: start;
+}
+
+.feature-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    background: rgba(16, 185, 129, 0.1);
+    color: var(--primary);
+    font-size: 1.3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.feature-item h3 {
+    font-size: 1.25rem;
+    margin-bottom: 8px;
+}
+
+.feature-item p {
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+/* ==========================================================================
+   PRICING / OFFER SECTION
+   ========================================================================== */
+.pricing-section {
+    padding: 100px 0;
+    background: radial-gradient(circle at 50% 50%, rgba(249, 115, 22, 0.03) 0%, transparent 70%),
+                #0d1411;
+}
+
+.pricing-card-wrapper {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    max-width: 480px;
+    margin: 0 auto 50px auto;
+    align-items: stretch;
+}
+
+.pricing-card {
+    border-radius: 28px;
+    padding: 40px 30px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    border-top: 3px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+}
+
+.pricing-card.recommended {
+    border-top: 3px solid var(--secondary);
+    box-shadow: 0 10px 30px rgba(249, 115, 22, 0.08);
+}
+
+.card-badge {
+    position: absolute;
+    top: 25px;
+    right: -40px;
+    background: var(--secondary);
+    color: #ffffff;
+    font-size: 0.75rem;
+    font-weight: 800;
+    padding: 6px 40px;
+    transform: rotate(45deg);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.pricing-title {
+    font-size: 1.6rem;
+    margin-bottom: 8px;
+}
+
+.pricing-subtitle {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 24px;
+}
+
+.price-container {
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 30px;
+    border: 1px solid var(--border-color);
+}
+
+.price-old {
+    display: block;
+    font-size: 0.95rem;
+    text-decoration: line-through;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+}
+
+.price-main {
+    display: block;
+    font-family: var(--font-title);
+    font-size: 3rem;
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1;
+    margin-bottom: 8px;
+}
+
+.price-cash {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.price-cash strong {
+    color: var(--primary);
+}
+
+.offer-includes {
+    text-align: left;
+    margin-bottom: 30px;
+}
+
+.offer-includes h4 {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #ffffff;
+    margin-bottom: 16px;
+}
+
+.offer-includes ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.offer-includes li {
+    display: flex;
+    align-items: start;
+    gap: 10px;
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    line-height: 1.4;
+}
+
+.offer-includes i {
+    color: var(--primary);
+    margin-top: 3px;
+    flex-shrink: 0;
+}
+
+.security-badges {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.security-badges span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.security-badges i {
+    color: var(--primary);
+}
+
+/* Guarantee Block */
+.guarantee-container {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: 30px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--border-color);
+    border-radius: 24px;
+    padding: 30px;
+    max-width: 900px;
+    margin: 40px auto 0 auto;
+    align-items: center;
+}
+
+.guarantee-badge {
+    color: var(--secondary);
+    font-size: 1.5rem;
+    font-family: var(--font-title);
+    font-weight: 800;
+    text-align: center;
+    line-height: 1.2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.guarantee-badge i {
+    font-size: 3rem;
+}
+
+.guarantee-content h3 {
+    font-size: 1.3rem;
+    margin-bottom: 8px;
+}
+
+.guarantee-content p {
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+/* ==========================================================================
+   FAQ SECTION
+   ========================================================================== */
+.faq-section {
+    padding: 100px 0;
+    background-color: var(--bg-dark);
+}
+
+.faq-accordion-list {
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.faq-item {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: var(--transition-smooth);
+}
+
+.faq-item.active {
+    border-color: rgba(255,255,255,0.15);
+    background: rgba(17, 24, 21, 0.9);
+}
+
+.faq-trigger {
+    width: 100%;
+    padding: 24px 30px;
+    background: none;
+    border: none;
+    color: #ffffff;
+    font-family: var(--font-title);
+    font-weight: 700;
+    font-size: 1.1rem;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.faq-icon {
+    font-size: 1rem;
+    color: var(--text-muted);
+    transition: transform 0.3s ease;
+}
+
+.faq-item.active .faq-icon {
+    transform: rotate(180deg);
+    color: var(--primary);
+}
+
+.faq-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.faq-content p {
+    padding: 0 30px 24px 30px;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
+.footer {
+    background-color: #050706;
+    border-top: 1px solid var(--border-color);
+    padding: 60px 0 20px 0;
+}
+
+.footer-container {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 50px;
+    margin-bottom: 40px;
+}
+
+.footer-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.footer-brand .logo-icon {
+    font-size: 2rem;
+    align-self: flex-start;
+}
+
+.footer-brand h3 {
+    font-size: 1.5rem;
+}
+
+.footer-brand p {
+    font-size: 0.95rem;
+    max-width: 320px;
+}
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.footer-links h4 {
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+}
+
+.footer-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: var(--transition-smooth);
+}
+
+.footer-links a:hover {
+    color: var(--primary);
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.05);
+    padding-top: 20px;
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+/* ==========================================================================
+   MODAL / CHECKOUT SIMULATOR SYSTEM
+   ========================================================================== */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(8px);
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.modal-card {
+    width: 100%;
+    max-width: 500px;
+    border-radius: 28px;
+    padding: 35px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    border: 1px solid rgba(255,255,255,0.12);
+}
+
+.modal-close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: rgba(255,255,255,0.05);
+    border: none;
+    color: #ffffff;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.modal-close:hover {
+    background: rgba(239, 68, 68, 0.15);
+    color: #ef4444;
+}
+
+.modal-header {
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 15px;
+}
+
+.modal-header h3 {
+    font-size: 1.4rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.modal-header h3 i {
+    color: var(--primary);
+}
+
+.modal-header p {
+    font-size: 0.85rem;
+    margin-top: 4px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.form-group input {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 12px 16px;
+    border-radius: 10px;
+    color: #ffffff;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    transition: var(--transition-smooth);
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--primary);
+    background: rgba(255,255,255,0.08);
+}
+
+.payment-method-selector {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.btn-pay-method {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-color);
+    padding: 12px;
+    border-radius: 10px;
+    color: var(--text-muted);
+    font-family: var(--font-title);
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 0.9rem;
+}
+
+.btn-pay-method.active {
+    border-color: var(--primary);
+    background: rgba(16, 185, 129, 0.08);
+    color: var(--primary);
+}
+
+.payment-panel {
+    background: rgba(0,0,0,0.15);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 15px;
+}
+
+.paypal-instructions {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.paypal-icon-box {
+    width: 60px;
+    height: 60px;
+    border-radius: 16px;
+    background: rgba(56, 189, 248, 0.1);
+    color: #38bdf8;
+    font-size: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.paypal-instructions p {
+    font-size: 0.85rem;
+    line-height: 1.4;
+}
+
+/* Card details inline row */
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+/* Success modal styles */
+.success-card {
+    max-width: 440px;
+    align-items: center;
+    justify-content: center;
+}
+
+.success-icon-box {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: rgba(16, 185, 129, 0.12);
+    color: var(--primary);
+    font-size: 3.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+}
+
+.success-card h2 {
+    font-size: 1.8rem;
+    color: #ffffff;
+}
+
+.success-card p.lead {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.success-card p {
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN (Media Queries)
+   ========================================================================== */
+@media (max-width: 992px) {
+    html {
+        font-size: 15px;
+    }
+    
+    .hero-container {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        text-align: center;
+    }
+    
+    .badge {
+        align-self: center;
+    }
+    
+    .hero-actions {
+        justify-content: center;
+    }
+    
+    .hero-trust {
+        justify-content: center;
+    }
+    
+    .floating-card {
+        display: none;
+    }
+    
+    .problem-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .versus-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .versus-divider {
+        margin: 20px auto;
+    }
+    
+    .simulator-content-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+    
+    .features-container {
+        grid-template-columns: 1fr;
+        gap: 50px;
+    }
+    
+    .features-visual {
+        order: 2;
+        max-width: 400px;
+        margin: 0 auto;
+    }
+    
+    .features-content .section-title {
+        text-align: center;
+    }
+    
+    .nav-links {
+        display: none;
+    }
+    
+    .pricing-card-wrapper {
+        flex-direction: column;
+        max-width: 440px;
+        align-items: center;
+        gap: 30px;
+    }
+}
+
+@media (max-width: 576px) {
+    .hero-title {
+        font-size: 2.2rem;
+    }
+    
+    .hero-actions {
+        flex-direction: column;
+    }
+    
+    .ingredients-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+    
+    .recipe-display-box {
+        padding: 20px;
+    }
+    
+    .guarantee-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+    
+    .footer-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+</style>
+</head>
+<body>
+
+    <!-- Header / Navbar -->
+    <header class="header" id="header">
+        <div class="container nav-container">
+            <a href="#" class="logo" id="nav-logo">
+                <i class="fa-solid fa-fire-flame-curved logo-icon"></i>
+                <span>Fit em Casa</span>
+            </a>
+            <nav class="nav-links" id="nav-menu">
+                <a href="#problem" class="nav-link">The Problem</a>
+                <a href="#simulator" class="nav-link">Simulator</a>
+                <a href="#features" class="nav-link">The App</a>
+                <a href="#pricing" class="nav-link">Pricing</a>
+                <a href="#faq" class="nav-link">FAQ</a>
+            </nav>
+            <a href="#pricing" class="btn btn-secondary nav-btn" id="btn-nav-cta">Get Started</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="hero">
+        <div class="container hero-container">
+            <div class="hero-content">
+                <div class="badge" id="hero-badge">
+                    <i class="fa-solid fa-sparkles"></i> AI-Powered Cooking for Busy Couples
+                </div>
+                <h1 class="hero-title" id="hero-headline">
+                    How busy couples are losing weight without starving or spending more than <span class="highlight">5 minutes</span> in the kitchen.
+                </h1>
+                <p class="hero-description" id="hero-subheadline">
+                    A smart healthy recipe generator that creates delicious meals in minutes using what you already have in your fridge. Eating clean has never been this simple.
+                </p>
+                <div class="hero-actions">
+                    <a href="#pricing" class="btn btn-primary btn-lg pulse-animation" id="btn-hero-cta">
+                        <i class="fa-solid fa-utensils"></i> Activate My Early Access
+                    </a>
+                    <a href="#simulator" class="btn btn-outline btn-lg" id="btn-hero-secondary">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> Try the Simulator
+                    </a>
+                </div>
+                <div class="hero-trust">
+                    <div class="avatars">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&h=100&q=80" alt="User 1">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&h=100&q=80" alt="User 2">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&h=100&q=80" alt="User 3">
+                    </div>
+                    <div class="trust-text">
+                        <strong>+1,420 Couples</strong> losing weight and saving time together this week.
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="image-wrapper glass">
+                    <img src="https://files.catbox.moe/o3p1x6.jpg" alt="Happy couple cooking together" class="hero-img">
+                    <div class="floating-card time-card">
+                        <i class="fa-solid fa-clock card-icon"></i>
+                        <div>
+                            <h4>Ready in</h4>
+                            <p>5 to 10 min</p>
+                        </div>
+                    </div>
+                    <div class="floating-card save-card">
+                        <i class="fa-solid fa-wallet card-icon"></i>
+                        <div>
+                            <h4>Savings</h4>
+                            <p>Up to $200/mo</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="wave-divider">
+            <svg data-name="Layer 1" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V0C26.9,8.75,55.05,16.22,83.1,22.81,155,39.67,227.87,48.6,321.39,56.44Z" class="shape-fill"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- The Problem Section -->
+    <section class="problem-section" id="problem">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tagline">The Waste Cycle</span>
+                <h2 class="section-title">Why busy couples gain weight together?</h2>
+                <p class="section-desc">A hectic routine is the biggest enemy of your health and wallet. The issue isn't your focus—it's the sheer complexity of traditional diets.</p>
+            </div>
+            <div class="problem-grid">
+                <div class="problem-card">
+                    <div class="card-icon-box danger">
+                        <i class="fa-solid fa-motorcycle"></i>
+                    </div>
+                    <h3>The Food Delivery Trap</h3>
+                    <p>You get home exhausted after a long day. With no energy to cook, delivery seems like the only option. Result: hundreds of dollars wasted monthly on calorie-heavy takeout.</p>
+                </div>
+                <div class="problem-card">
+                    <div class="card-icon-box warning">
+                        <i class="fa-solid fa-rectangle-list"></i>
+                    </div>
+                    <h3>Expensive, Exotic Ingredients</h3>
+                    <p>Standard diets force you to buy hard-to-find ingredients that rot in the back of your fridge because you don't have time or know-how to prep them.</p>
+                </div>
+                <div class="problem-card">
+                    <div class="card-icon-box info">
+                        <i class="fa-solid fa-sink"></i>
+                    </div>
+                    <h3>The Mountain of Dishes</h3>
+                    <p>Traditional cooking leaves a massive sink full of pots and pans. Nobody wants to spend 40 minutes scrubbing dishes after a long work shift.</p>
+                </div>
+            </div>
+            
+            <div class="versus-container">
+                <div class="versus-card versus-bad">
+                    <h4>Traditional Dieting</h4>
+                    <ul>
+                        <li><i class="fa-solid fa-circle-xmark"></i> Cooking separate meals for each other</li>
+                        <li><i class="fa-solid fa-circle-xmark"></i> Complex recipes that take 1+ hours</li>
+                        <li><i class="fa-solid fa-circle-xmark"></i> Boring, restrictive food with no flavor</li>
+                        <li><i class="fa-solid fa-circle-xmark"></i> Wasting money on unused groceries</li>
+                    </ul>
+                </div>
+                <div class="versus-divider">VS</div>
+                <div class="versus-card versus-good">
+                    <h4>Fit em Casa Method</h4>
+                    <ul>
+                        <li><i class="fa-solid fa-circle-check"></i> One easy meal that both partners love</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Delicious meals ready in under 10 minutes</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Savory meals with real spices and flavor</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Save money by using what's in your fridge</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Simulator Section -->
+    <section class="simulator-section" id="simulator">
+        <div class="container">
+            <div class="simulator-wrapper glass">
+                <div class="simulator-header">
+                    <h2><i class="fa-solid fa-wand-magic-sparkles"></i> Smart AI Recipe Simulator</h2>
+                    <p>Select 3 or more ingredients in your fridge right now to see how the app generates a healthy recipe in seconds.</p>
+                </div>
+                
+                <div class="simulator-content-grid">
+                    <div class="ingredients-selector">
+                        <h3>Your Ingredients:</h3>
+                        <div class="ingredients-grid" id="ingredients-grid">
+                            <div class="ingredient-chip" data-name="egg">
+                                <i class="fa-solid fa-egg"></i> Egg
+                            </div>
+                            <div class="ingredient-chip" data-name="chicken breast">
+                                <i class="fa-solid fa-drumstick-bite"></i> Chicken Breast
+                            </div>
+                            <div class="ingredient-chip" data-name="tomato">
+                                <i class="fa-solid fa-seedling"></i> Tomato
+                            </div>
+                            <div class="ingredient-chip" data-name="cheese">
+                                <i class="fa-solid fa-cheese"></i> Low-Fat Cheese
+                            </div>
+                            <div class="ingredient-chip" data-name="spinach">
+                                <i class="fa-solid fa-leaf"></i> Spinach
+                            </div>
+                            <div class="ingredient-chip" data-name="onion">
+                                <i class="fa-solid fa-lemon"></i> Onion
+                            </div>
+                            <div class="ingredient-chip" data-name="oats">
+                                <i class="fa-solid fa-wheat-awn"></i> Oats
+                            </div>
+                            <div class="ingredient-chip" data-name="zucchini">
+                                <i class="fa-solid fa-seedling"></i> Zucchini
+                            </div>
+                        </div>
+                        <button class="btn btn-primary w-100" id="btn-generate-recipe" disabled>
+                            <i class="fa-solid fa-bolt"></i> Generate Healthy Recipe
+                        </button>
+                        <p class="selector-hint"><i class="fa-solid fa-info-circle"></i> Select at least 3 ingredients to enable the generator.</p>
+                    </div>
+                    
+                    <div class="recipe-display-box" id="recipe-display-box">
+                        <div class="display-state" id="state-empty">
+                            <i class="fa-solid fa-robot display-icon"></i>
+                            <h4>Ready to Cook?</h4>
+                            <p>Check the ingredients on the left and click "Generate Healthy Recipe" to see our AI in action.</p>
+                        </div>
+                        
+                        <div class="display-state d-none" id="state-loading">
+                            <div class="spinner"></div>
+                            <h4>AI is generating the perfect recipe...</h4>
+                            <p>Structuring macros, calculating calories and formatting directions...</p>
+                        </div>
+                        
+                        <div class="display-state d-none" id="state-success">
+                            <div class="recipe-card-details">
+                                <span class="recipe-category">EXPRESS HEALTHY RECIPE</span>
+                                <h3 id="recipe-title">Express Oat & Egg Pancakes</h3>
+                                <div class="recipe-meta">
+                                    <span><i class="fa-solid fa-clock"></i> 8 Minutes</span>
+                                    <span><i class="fa-solid fa-fire"></i> 340 Kcal</span>
+                                    <span><i class="fa-solid fa-utensils"></i> Difficulty: Easy</span>
+                                </div>
+                                <div class="macros-grid">
+                                    <div class="macro-badge"><strong>24g</strong> Protein</div>
+                                    <div class="macro-badge"><strong>12g</strong> Fat</div>
+                                    <div class="macro-badge"><strong>18g</strong> Carbs</div>
+                                </div>
+                                <div class="recipe-section">
+                                    <h4>Used Ingredients:</h4>
+                                    <ul id="recipe-ingredients-list">
+                                        <!-- Will be filled by JS -->
+                                    </ul>
+                                </div>
+                                <div class="recipe-section">
+                                    <h4>Quick Directions:</h4>
+                                    <p id="recipe-steps">Whisk the eggs and oats until smooth. Pour into a heated non-stick skillet. Top with your chopped ingredients, fold in half, and cover for 3 minutes until cooked through. Serve warm!</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section" id="features">
+        <div class="container features-container">
+            <div class="features-visual">
+                <div class="ui-mockup-wrapper animate-float">
+                    <img src="https://files.catbox.moe/umt539.jpg" alt="Fit em Casa App Interface Mockup" class="ui-mockup-img">
+                </div>
+            </div>
+            
+            <div class="features-content">
+                <span class="section-tagline">Technology Built for Your Routine</span>
+                <h2 class="section-title">What the app does for you and your partner:</h2>
+                
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fa-solid fa-camera"></i></div>
+                    <div>
+                        <h3>Smart Fridge Scanner</h3>
+                        <p>Just select or type the ingredients you have. Our AI computes the combinations in milliseconds to generate a balanced meal for two.</p>
+                    </div>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fa-solid fa-chart-pie"></i></div>
+                    <div>
+                        <h3>Automatic Couple Macro Tracking</h3>
+                        <p>Know the exact amount of protein, carbs, and fats in each serving, automatically scaled for your weight loss and muscle targets.</p>
+                    </div>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fa-solid fa-heart-pulse"></i></div>
+                    <div>
+                        <h3>Nutritionist Approved Plans</h3>
+                        <p>All meal recommendations follow strict nutritional guidelines for satiety and healthy fat loss, without extreme starvation.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Offer and Pricing Section (The Grand Slam Offer) -->
+    <section class="pricing-section" id="pricing">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tagline">Special Launch Offer</span>
+                <h2 class="section-title">Get Risk-Free Access Today</h2>
+                <p class="section-desc">Less than $0.10 a day to transform your health and save hundreds of dollars a month on takeout.</p>
+            </div>
+            
+            <div class="pricing-card-wrapper">
+                <!-- Annual Plan -->
+                <div class="pricing-card glass-premium recommended">
+                    <div class="card-badge">BEST VALUE</div>
+                    <div>
+                        <h3 class="pricing-title" style="margin-top: 15px;">Fit Couple Annual Plan</h3>
+                        <p class="pricing-subtitle">Full access and long-term savings</p>
+                        
+                        <div class="price-container">
+                            <span class="price-old">Was $69.90</span>
+                            <span class="price-main">$29.90</span>
+                            <span class="price-cash">Only <strong>$2.49/month</strong> (billed annually)</span>
+                        </div>
+                        
+                        <div class="offer-includes">
+                            <h4>What's included in your membership today:</h4>
+                            <ul>
+                                <li><i class="fa-solid fa-circle-check"></i> <strong>Full 1-Year Access</strong> to the Fit em Casa App</li>
+                                <li><i class="fa-solid fa-circle-check"></i> <strong>Bonus 1:</strong> The "No More Food Delivery" Guide</li>
+                                <li><i class="fa-solid fa-circle-check"></i> <strong>Bonus 2:</strong> The 12-Minute Grocery List</li>
+                                <li><i class="fa-solid fa-circle-check"></i> Weekly updates & new recipes added automatically</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <button class="btn btn-primary w-100 pulse-animation btn-checkout-trigger" data-price="29.90" style="margin-top: 10px;">
+                            <i class="fa-solid fa-lock"></i> Activate My Annual Plan
+                        </button>
+                        
+                        <div class="security-badges" style="margin-top: 15px;">
+                            <span><i class="fa-solid fa-shield-halved"></i> 100% Secure Checkout</span>
+                            <span><i class="fa-solid fa-square-check"></i> Instant Access</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Guarantee Callout -->
+            <div class="guarantee-container glass">
+                <div class="guarantee-badge">
+                    <i class="fa-solid fa-circle-check"></i> 7-DAY GUARANTEE
+                </div>
+                <div class="guarantee-content">
+                    <h3>Double-Down Guarantee</h3>
+                    <p>If within 7 days you and your partner don't save time in the kitchen, eat tastier meals, and feel the difference on the scale, we'll give you a 100% refund. No questions asked.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section" id="faq">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tagline">FAQ</span>
+                <h2 class="section-title">Frequently Asked Questions</h2>
+                <p class="section-desc">Got questions about how Fit em Casa works? We've got answers.</p>
+            </div>
+            
+            <div class="faq-accordion-list">
+                <div class="faq-item">
+                    <button class="faq-trigger" id="faq-q1">
+                        <span>Do we need to cook two different meals using the app?</span>
+                        <i class="fa-solid fa-chevron-down faq-icon"></i>
+                    </button>
+                    <div class="faq-content">
+                        <p>No! All generated recipes are designed to satisfy both palates at once. The app scales portions automatically to fit both of your goals, saving time and ending food waste.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <button class="faq-trigger" id="faq-q2">
+                        <span>I don't know how to cook at all. Can I still use it?</span>
+                        <i class="fa-solid fa-chevron-down faq-icon"></i>
+                    </button>
+                    <div class="faq-content">
+                        <p>Yes, absolutely. The AI prioritizes ultra-simple cooking methods like single-skillet stir-fries or quick baking. Directions are brief and straight to the point—perfect for absolute beginners.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <button class="faq-trigger" id="faq-q3">
+                        <span>What if I don't have healthy ingredients at home right now?</span>
+                        <i class="fa-solid fa-chevron-down faq-icon"></i>
+                    </button>
+                    <div class="faq-content">
+                        <p>The app works with everyday pantry staples like eggs, shredded chicken, rice, tomatoes, onions, and basic spices. Our bonus "12-Minute Grocery List" will guide you to stock up on budget-friendly staples fast.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <button class="faq-trigger" id="faq-q4">
+                        <span>How does the refund guarantee work?</span>
+                        <i class="fa-solid fa-chevron-down faq-icon"></i>
+                    </button>
+                    <div class="faq-content">
+                        <p>Just send us a simple email within 7 days of purchase. We will issue a full refund immediately, with no awkward questions or retention scripts.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <i class="fa-solid fa-fire-flame-curved logo-icon"></i>
+                <h3>Fit em Casa</h3>
+                <p>Smart and healthy recipes in minutes for a couple's routine.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Legal</h4>
+                <a href="#">Terms of Use</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Contact</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2026 Fit em Casa. All rights reserved. Early-access offer.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Checkout Mockup Modal -->
+    <div class="modal-overlay d-none" id="checkout-modal">
+        <div class="modal-card glass-premium">
+            <button class="modal-close" id="btn-close-modal"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-cart-shopping"></i> Complete Registration</h3>
+                <p>Fill in your details below to activate your discounted annual plan.</p>
+            </div>
+            <div class="modal-body">
+                <form id="checkout-form" onsubmit="event.preventDefault();">
+                    <div class="form-group">
+                        <label for="c-name">Primary User / Couple Name</label>
+                        <input type="text" id="c-name" placeholder="E.g., David and Sarah" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="c-email">Email for Application Access</label>
+                        <input type="email" id="c-email" placeholder="E.g., contact@couple.com" required>
+                    </div>
+                    <div class="payment-method-selector">
+                        <button type="button" class="btn-pay-method active" id="btn-pay-pix">
+                            <i class="fa-brands fa-paypal"></i> PayPal
+                        </button>
+                        <button type="button" class="btn-pay-method" id="btn-pay-card">
+                            <i class="fa-solid fa-credit-card"></i> Credit Card
+                        </button>
+                    </div>
+                    
+                    <!-- PayPal Panel -->
+                    <div class="payment-panel" id="panel-pix">
+                        <div class="paypal-instructions">
+                            <div class="paypal-icon-box">
+                                <i class="fa-brands fa-paypal"></i>
+                            </div>
+                            <p>Pay securely with PayPal. Click the button below to authorize the transaction. Your account will be activated immediately.</p>
+                            <button type="button" class="btn btn-outline w-100" id="btn-copy-pix" style="background:#0079c1; color:white; border:none;"><i class="fa-brands fa-paypal"></i> Connect PayPal</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Card Panel -->
+                    <div class="payment-panel d-none" id="panel-card">
+                        <div class="form-group">
+                            <label for="card-num">Card Number</label>
+                            <input type="text" id="card-num" placeholder="4444 4444 4444 4444">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="card-exp">Expiration Date (MM/YY)</label>
+                                <input type="text" id="card-exp" placeholder="MM/YY">
+                            </div>
+                            <div class="form-group">
+                                <label for="card-cvv">Security Code (CVV)</label>
+                                <input type="text" id="card-cvv" placeholder="123">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary w-100 btn-lg" id="btn-submit-payment">
+                        <i class="fa-solid fa-circle-check"></i> <span id="payment-btn-text">Confirm Secure Payment ($29.90)</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Feedback Overlay -->
+    <div class="modal-overlay d-none" id="success-modal">
+        <div class="modal-card success-card glass-premium text-center">
+            <div class="success-icon-box">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <h2>Registration Confirmed!</h2>
+            <p class="lead">Welcome to Fit to Casa!</p>
+            <p>We've sent your login credentials and setup instructions to: <strong id="success-email-display">your-email@couple.com</strong>.</p>
+            <p>Now you and your partner are ready to save time, eat great meals, and hit your fitness goals!</p>
+            <button class="btn btn-primary" id="btn-close-success">Start Cooking Now</button>
+        </div>
+    </div>
+
+    <!-- Custom JS -->
+    <script>
+document.addEventListener('DOMContentLoaded', () => {
+    
+    /* ==========================================================================
+       1. INTERACTIVE RECIPE SIMULATOR LOGIC
+       ========================================================================== */
+    const chips = document.querySelectorAll('.ingredient-chip');
+    const btnGenerate = document.getElementById('btn-generate-recipe');
+    const stateEmpty = document.getElementById('state-empty');
+    const stateLoading = document.getElementById('state-loading');
+    const stateSuccess = document.getElementById('state-success');
+    
+    const recipeTitle = document.getElementById('recipe-title');
+    const recipeIngredientsList = document.getElementById('recipe-ingredients-list');
+    const recipeSteps = document.getElementById('recipe-steps');
+    
+    // Track selected ingredients
+    let selectedIngredients = [];
+
+    chips.forEach(chip => {
+        chip.addEventListener('click', () => {
+            chip.classList.toggle('active');
+            const name = chip.getAttribute('data-name');
+            
+            if (chip.classList.contains('active')) {
+                selectedIngredients.push(name);
+            } else {
+                selectedIngredients = selectedIngredients.filter(item => item !== name);
+            }
+            
+            // Enable button if 3 or more ingredients selected
+            if (selectedIngredients.length >= 3) {
+                btnGenerate.removeAttribute('disabled');
+            } else {
+                btnGenerate.setAttribute('disabled', 'true');
+            }
+        });
+    });
+
+    btnGenerate.addEventListener('click', () => {
+        if (selectedIngredients.length < 3) return;
+        
+        // Switch to loading state
+        stateEmpty.classList.add('d-none');
+        stateSuccess.classList.add('d-none');
+        stateLoading.classList.remove('d-none');
+        
+        // Simulate AI recipe calculations (1.8 seconds)
+        setTimeout(() => {
+            generateRecipeOutput(selectedIngredients);
+            stateLoading.classList.add('d-none');
+            stateSuccess.classList.remove('d-none');
+        }, 1800);
+    });
+
+    function generateRecipeOutput(ingredients) {
+        // Clear ingredients list
+        recipeIngredientsList.innerHTML = '';
+        
+        // Add selected ingredients to display card
+        ingredients.forEach(ing => {
+            const li = document.createElement('li');
+            li.textContent = ing.charAt(0).toUpperCase() + ing.slice(1);
+            recipeIngredientsList.appendChild(li);
+        });
+
+        // Simple recipe intelligence logic
+        let title = 'Nutritious Fit Mix';
+        let steps = '';
+        let kcal = 320;
+        let protein = '22g';
+        let carbs = '15g';
+        let fat = '10g';
+
+        const hasChicken = ingredients.includes('chicken breast');
+        const hasEgg = ingredients.includes('egg');
+        const hasCheese = ingredients.includes('cheese');
+        const hasTomato = ingredients.includes('tomato');
+        const hasSpinach = ingredients.includes('spinach');
+        const hasOats = ingredients.includes('oats');
+        const hasZucchini = ingredients.includes('zucchini');
+
+        if (hasEgg && hasOats) {
+            title = 'Express Oat & Egg Pancakes';
+            steps = 'Whisk the eggs and oats until smooth. Pour into a heated non-stick skillet. Top with your chopped ingredients, fold in half, and cover for 3 minutes until cooked through. Serve warm!';
+            kcal = 350;
+            protein = '26g';
+            carbs = '20g';
+            fat = '12g';
+        } else if (hasChicken && hasZucchini) {
+            title = 'Zucchini Spaghetti with Shredded Chicken';
+            steps = 'Shred the zucchini into thin spaghetti-like ribbons. In a pan, sauté the onion with the shredded chicken. Toss in chopped tomatoes, add zucchini, and stir-fry for 3 minutes. Serve hot!';
+            kcal = 290;
+            protein = '35g';
+            carbs = '10g';
+            fat = '8g';
+        } else if (hasEgg && hasSpinach && hasCheese) {
+            title = 'High-Protein Spinach & Cheese Omelet';
+            steps = 'Whisk eggs and mix in chopped spinach. Pour into a heated skillet, scatter low-fat cheese and tomatoes on top. Cover and cook on low heat for 4 minutes until cheese melts completely.';
+            kcal = 310;
+            protein = '28g';
+            carbs = '4g';
+            fat = '14g';
+        } else if (hasChicken && hasTomato) {
+            title = 'Grilled Chicken Bowl with Warm Vinaigrette';
+            steps = 'Dice chicken breast and sauté with onions until golden. Add chopped tomatoes and spinach at the end, stirring for 1 minute until spinach wilts. Serve warm.';
+            kcal = 280;
+            protein = '32g';
+            carbs = '8g';
+            fat = '7g';
+        } else {
+            title = 'House Express Stir-Fry';
+            steps = 'Quickly stir-fry your protein (eggs or chicken) with your selected vegetables. Season with salt, pepper, and herbs to taste. High protein, low calorie, ready in 7 minutes.';
+            kcal = 300;
+            protein = '25g';
+            carbs = '12g';
+            fat = '9g';
+        }
+
+        // Apply outputs
+        recipeTitle.textContent = title;
+        recipeSteps.textContent = steps;
+        
+        // Update macros
+        const macroBadges = document.querySelectorAll('.macro-badge strong');
+        macroBadges[0].textContent = protein;
+        macroBadges[1].textContent = fat;
+        macroBadges[2].textContent = carbs;
+        
+        const kcalSpan = document.querySelector('.recipe-meta span:nth-child(2)');
+        if (kcalSpan) kcalSpan.innerHTML = `<i class="fa-solid fa-fire"></i> ${kcal} Kcal`;
+    }
+
+    /* ==========================================================================
+       2. FAQ ACCORDION LOGIC
+       ========================================================================== */
+    const faqTriggers = document.querySelectorAll('.faq-trigger');
+
+    faqTriggers.forEach(trigger => {
+        trigger.addEventListener('click', () => {
+            const item = trigger.parentElement;
+            const content = item.querySelector('.faq-content');
+            
+            // Check if already active
+            const isActive = item.classList.contains('active');
+            
+            // Close all active items
+            document.querySelectorAll('.faq-item').forEach(faq => {
+                faq.classList.remove('active');
+                faq.querySelector('.faq-content').style.maxHeight = null;
+            });
+            
+            // Open clicked item if it wasn't active
+            if (!isActive) {
+                item.classList.add('active');
+                content.style.maxHeight = content.scrollHeight + 'px';
+            }
+        });
+    });
+
+    /* ==========================================================================
+       3. CHECKOUT MODAL & SIMULATED PURCHASE
+       ========================================================================== */
+    const checkoutModal = document.getElementById('checkout-modal');
+    const successModal = document.getElementById('success-modal');
+    const btnCloseModal = document.getElementById('btn-close-modal');
+    const btnCloseSuccess = document.getElementById('btn-close-success');
+    const checkoutForm = document.getElementById('checkout-form');
+    
+    const payPix = document.getElementById('btn-pay-pix');
+    const payCard = document.getElementById('btn-pay-card');
+    const panelPix = document.getElementById('panel-pix');
+    const panelCard = document.getElementById('panel-card');
+    const btnCopyPix = document.getElementById('btn-copy-pix');
+    const successEmailDisplay = document.getElementById('success-email-display');
+
+    // Open Modal Events
+    const openCheckout = (priceVal = "29.90") => {
+        const paymentText = document.getElementById('payment-btn-text');
+        if (paymentText) {
+            paymentText.textContent = `Confirm Secure Payment ($${priceVal})`;
+        }
+        checkoutModal.classList.remove('d-none');
+    };
+
+    // Bind to all pricing buttons
+    const pricingTriggers = document.querySelectorAll('.btn-checkout-trigger');
+    pricingTriggers.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            const price = e.currentTarget.getAttribute('data-price') || "29.90";
+            openCheckout(price);
+        });
+    });
+
+    // Close Modal Events
+    const closeCheckout = () => {
+        checkoutModal.classList.add('d-none');
+    };
+    
+    if (btnCloseModal) btnCloseModal.addEventListener('click', closeCheckout);
+    
+    checkoutModal.addEventListener('click', (e) => {
+        if (e.target === checkoutModal) closeCheckout();
+    });
+
+    // Payment Methods Toggle
+    payPix.addEventListener('click', () => {
+        payPix.classList.add('active');
+        payCard.classList.remove('active');
+        panelPix.classList.remove('d-none');
+        panelCard.classList.add('d-none');
+    });
+
+    payCard.addEventListener('click', () => {
+        payCard.classList.add('active');
+        payPix.classList.remove('active');
+        panelCard.classList.remove('d-none');
+        panelPix.classList.add('d-none');
+    });
+
+    // Simulated PayPal Connect
+    btnCopyPix.addEventListener('click', () => {
+        const originalText = btnCopyPix.innerHTML;
+        btnCopyPix.innerHTML = '<i class="fa-solid fa-check"></i> Connected!';
+        btnCopyPix.style.background = '#10b981';
+        
+        setTimeout(() => {
+            btnCopyPix.innerHTML = originalText;
+            btnCopyPix.style.background = '#0079c1';
+        }, 2000);
+    });
+
+    // Form Submission (Simulate checkout success)
+    checkoutForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('c-email').value;
+        
+        // Show loading state on payment button
+        const btnSubmit = document.getElementById('btn-submit-payment');
+        const originalBtnText = btnSubmit.innerHTML;
+        btnSubmit.setAttribute('disabled', 'true');
+        btnSubmit.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Processing Secure Payment...';
+        
+        setTimeout(() => {
+            // Restore button
+            btnSubmit.removeAttribute('disabled');
+            btnSubmit.innerHTML = originalBtnText;
+            
+            // Switch Modals
+            checkoutModal.classList.add('d-none');
+            successEmailDisplay.textContent = email;
+            successModal.classList.remove('d-none');
+        }, 1500);
+    });
+
+    // Close Success Modal
+    if (btnCloseSuccess) {
+        btnCloseSuccess.addEventListener('click', () => {
+            successModal.classList.add('d-none');
+            checkoutForm.reset();
+        });
+    }
+});
+</script>
+</body>
+</html>
