@@ -1860,9 +1860,9 @@ p {
                         <p class="pricing-subtitle">Full access and long-term savings</p>
                         
                         <div class="price-container">
-                            <span class="price-old">Was $69.90</span>
-                            <span class="price-main">$29.90</span>
-                            <span class="price-cash">Only <strong>$2.49/month</strong> (billed annually)</span>
+                            <span class="price-old">Was $79.90</span>
+                            <span class="price-main">$39.90</span>
+                            <span class="price-cash">Only <strong>$3.33/month</strong> (billed annually)</span>
                         </div>
                         
                         <div class="offer-includes">
@@ -1877,9 +1877,9 @@ p {
                     </div>
                     
                     <div>
-                        <button class="btn btn-primary w-100 pulse-animation btn-checkout-trigger" data-price="29.90" style="margin-top: 10px;">
+                        <a href="https://pay.kiwify.com/kXKshga" target="_blank" class="btn btn-primary w-100 pulse-animation" style="margin-top: 10px; text-decoration: none;">
                             <i class="fa-solid fa-lock"></i> Activate My Annual Plan
-                        </button>
+                        </a>
                         
                         <div class="security-badges" style="margin-top: 15px;">
                             <span><i class="fa-solid fa-shield-halved"></i> 100% Secure Checkout</span>
@@ -2034,7 +2034,7 @@ p {
                     </div>
                     
                     <button type="submit" class="btn btn-primary w-100 btn-lg" id="btn-submit-payment">
-                        <i class="fa-solid fa-circle-check"></i> <span id="payment-btn-text">Confirm Secure Payment ($29.90)</span>
+                        <i class="fa-solid fa-circle-check"></i> <span id="payment-btn-text">Confirm Secure Payment ($39.90)</span>
                     </button>
                 </form>
             </div>
@@ -2233,7 +2233,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const successEmailDisplay = document.getElementById('success-email-display');
 
     // Open Modal Events
-    const openCheckout = (priceVal = "29.90") => {
+    const openCheckout = (priceVal = "39.90") => {
         const paymentText = document.getElementById('payment-btn-text');
         if (paymentText) {
             paymentText.textContent = `Confirm Secure Payment ($${priceVal})`;
@@ -2246,7 +2246,7 @@ document.addEventListener('DOMContentLoaded', () => {
     pricingTriggers.forEach(btn => {
         btn.addEventListener('click', (e) => {
             e.preventDefault();
-            const price = e.currentTarget.getAttribute('data-price') || "29.90";
+            const price = e.currentTarget.getAttribute('data-price') || "39.90";
             openCheckout(price);
         });
     });
